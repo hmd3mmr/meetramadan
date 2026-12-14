@@ -1083,6 +1083,63 @@ html[data-mode=dark] body::before{background:#1a0d28}
 .side nav.quick a span{font-weight:700!important}
 .side nav.quick a svg.i{color:var(--gold)!important}
 .side nav.quick a.on svg.i{color:var(--blue)!important}
+/* ===== v24 ===== */
+.mgh{min-height:58px!important;align-items:center}
+.mgt{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.mgt b{font-size:15px}.mgt small{font-size:11.5px;font-weight:500;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgh>svg.i:first-child{width:36px!important;height:36px!important;padding:8px;border-radius:11px;background:rgba(219,178,94,.14);flex:none}
+.side nav.mnav{display:flex;flex-direction:column;gap:4px}
+.story{position:relative;margin-top:12px;border-radius:20px;min-height:min(62vh,520px);padding:22px 22px 26px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;cursor:pointer;user-select:none;background-image:url(tex-white.svg),radial-gradient(120% 120% at 70% 0%,#5a2a86,#2a1440 60%,#140820);background-size:38px auto,cover}
+.sbars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px}
+.sbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.25)}.sbars i.done{background:#fff}.sbars i.cur{background:var(--gold2)}
+.story .se{font-size:64px;line-height:1}.story h3{font-size:22px;color:var(--gold2)}
+.story p{font-size:clamp(18px,2.4vw,24px);line-height:1.7;max-width:560px;font-weight:600}
+.stap{position:absolute;bottom:14px;font-size:12px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:4px}
+.mtabs{flex-wrap:wrap}
+.dayw{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.dsky{position:relative;height:220px;background:linear-gradient(180deg,var(--a),var(--b));transition:background .4s;display:flex;align-items:center;justify-content:center}
+.dsky .dem{font-size:72px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.3))}
+.dsky .dtm{position:absolute;top:12px;inset-inline-start:14px;background:rgba(0,0,0,.35);color:#fff;font-weight:800;padding:3px 10px;border-radius:8px;font-size:14px}
+.dcity{position:absolute;bottom:0;left:0;width:100%;height:70px}
+.dtx{padding:14px 18px}.dtx h3{font-size:19px}.dtx p{font-size:15.5px;line-height:1.8;color:var(--soft);margin-top:4px}
+#dslider{width:calc(100% - 36px);margin:4px 18px 0;accent-color:#5b2d86}
+.dticks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 12px 14px}
+.dticks button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;padding:6px 2px;border-radius:10px}
+.dticks button small{font-size:10.5px;color:var(--soft);font-weight:600;line-height:1.2;text-align:center}
+.dticks button.on{background:var(--chip)}
+.dsrch{display:flex;align-items:center;gap:8px;margin-top:12px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dsrch svg{width:18px;height:18px;color:var(--faint)}.dsrch input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.dgrid2{display:grid;gap:8px;margin-top:10px}@media(min-width:760px){.dgrid2{grid-template-columns:1fr 1fr}}
+.dw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dwh{display:flex;align-items:center;gap:10px}.dwh b{font-size:20px;color:var(--blue)}html[data-mode=dark] .dwh b{color:var(--gold2)}
+.dwh span{font-size:13px;color:#9a6d1e;font-weight:700;flex:1}.dwh .say{width:32px;height:32px;border-radius:9px;background:var(--chip);display:grid;place-items:center}
+.dw p{font-size:14px;color:var(--soft);margin-top:4px;line-height:1.6}
+.wc,.hw,.smp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.wch{display:flex;align-items:center;gap:10px}.fl2{font-size:30px;line-height:1}.wch b{font-size:17px}
+.wc p{font-size:14px;line-height:1.7;color:var(--soft)}.wl{display:inline-block;font-size:11px;font-weight:800;color:#9a6d1e;background:rgba(219,178,94,.15);padding:1px 8px;border-radius:6px;margin-inline-end:6px}
+.he{font-size:30px;line-height:1}.hw b,.smp b{font-size:16px}.hw p,.smp p{font-size:14px;color:var(--soft);line-height:1.7}
+.hw:hover{border-color:#cdb6e2}
+.invite{margin-top:14px;border-radius:18px;padding:18px;color:#fff;text-align:center;background-image:url(tex-white.svg),linear-gradient(150deg,#5b2d86,#2a1540);background-size:38px auto,cover}
+.invite p{font-size:16px;line-height:1.8;font-weight:600}.invite .ib{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.invite a{height:42px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;font-weight:800;font-size:14px}.invite .b1{background:var(--gold);color:#1e1207}.invite .b2{border:1px solid rgba(255,255,255,.4);color:#fff}
+.dqs{display:grid;gap:8px;margin-top:12px}@media(min-width:760px){.dqs{grid-template-columns:1fr 1fr}}
+.dqs button{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px;text-align:start}
+.dqs button svg{width:20px;height:20px;color:var(--gold);flex:none}.dqs button.on{border-color:#5b2d86;background:var(--chip)}
+.dpanel{margin-top:14px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:80px}
+.dqh{font-size:20px;color:var(--blue)}html[data-mode=dark] .dqh{color:var(--gold2)}
+.dp{display:grid;grid-template-columns:32px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dpn{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#5b2d86,#2a1540);color:var(--gold2);display:grid;place-items:center;font-weight:800}
+.dp b{display:flex;align-items:center;gap:6px;font-size:13px;color:#9a6d1e}.dp b svg{width:15px;height:15px}
+.dp p{font-size:15.5px;line-height:1.85;margin-top:4px}.dp p.aya2{font-family:"Amiri Quran",Amiri,serif;font-size:19px;line-height:2.1}
+.dnx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.dnx a,.dnx button{height:38px;padding:0 12px;border-radius:10px;background:var(--chip);color:var(--blue);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.dnx a svg{width:15px;height:15px}.dnx button{background:var(--gold);color:#1e1207}
+.jny{margin-top:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:16px}
+.jnh b{font-size:17px}.jnh p{font-size:14px;color:var(--soft);line-height:1.7;margin-top:2px}
+.jns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:700px){.jns{grid-template-columns:1fr}}
+.jns a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--chip);color:var(--ink)}
+.jns a span{width:28px;height:28px;border-radius:8px;flex:none;background:linear-gradient(150deg,#5b2d86,#2a1540);color:var(--gold2);display:grid;place-items:center;font-weight:800;font-size:13px}
+.jns a b{font-size:14px}
 </style>
 
 <aside class="side pat" id="side"></aside>
@@ -1113,6 +1170,7 @@ html[data-mode=dark] body::before{background:#1a0d28}
 <script src="blog.js"></script>
 <script src="more.js"></script>
 <script src="faith.js"></script>
+<script src="discover.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),root=document.documentElement;
@@ -1295,11 +1353,10 @@ function chrome(){
  const TT=v=>ttl(v);
  const IMP=['calendar','imsak','cards','openiftar','ask','prophets'];const link=v=>`<a href="#${v}" data-v="${v}" class="${IMP.includes(v)?'imp':''}">${ico(NAVI[v])}<span>${esc(TT(v))}</span></a>`;
  const GL=()=>({en:{r:'Ramadan',s:'Share',all:'All sections'},ar:{r:'رمضان',s:'شارك',all:'كل الأقسام'},fr:{r:'Ramadan',s:'Partager',all:'Toutes les rubriques'},es:{r:'Ramadán',s:'Compartir',all:'Todas las secciones'}})[lang];
- const grp=(k,ic,lab,items)=>{const key='g_'+k;if(items.includes(S.view))OPEN[key]=true;const op=!!OPEN[key];return `<div class="xg mg ${op?'op':''} ${items.includes(S.view)?'act':''}"><button class="mgh" data-exp="${key}" aria-expanded="${op}">${ico(ic)}<span>${esc(lab)}</span><em>${items.length}</em>${ico('down')}</button><div class="xs mgs">${items.map(link).join('')}</div></div>`};
+ const grp=(k,ic,lab,items)=>{const key='g_'+k;if(items.includes(S.view))OPEN[key]=true;const op=!!OPEN[key];return `<div class="xg mg ${op?'op':''} ${items.includes(S.view)?'act':''}"><button class="mgh" data-exp="${key}" aria-expanded="${op}">${ico(ic)}<span class="mgt"><b>${esc(lab)}</b><small>${items.slice(0,3).map(v=>esc(TT(v))).join(' · ')}</small></span><em>${items.length}</em>${ico('down')}</button><div class="xs mgs">${items.map(link).join('')}</div></div>`};
  const exp=(v,tabs,ids)=>`<div class="xg ${OPEN[v]?'op':''}"><div class="xr">${link(v)}<button class="xb" data-exp="${v}" aria-expanded="${!!OPEN[v]}"><span>${tabs.length}</span>${ico('down')}</button></div><div class="xs">${tabs.map((t,i)=>`<a href="#${v}" data-sub="${v}:${ids[i]}">${esc(t)}</a>`).join('')}</div></div>`;
  $('#side').innerHTML=`<div class="sbhead"><a class="sbrand" href="#home" aria-label="${esc(L.brand)}"><img class="lg-l" src="${LG('purple')}" alt="${esc(L.brand)}"><img class="lg-d" src="${LG('white')}" alt=""></a><button class="sclose" id="sclose" aria-label="${esc(XX.close)}">${ico('x')}</button></div>
- <nav class="mnav quick">${link('home')}${['calendar','imsak','cards','guide','openiftar','ask','prophets','quran'].map(link).join('')}</nav>
- <div class="lbl">${esc(GL().all)}</div><nav class="mnav">${grp('ramadan','moon',GL().r,['calendar','imsak','days','ramadan'])}${grp('guests','guide',XX.guests,['guide','openiftar','mosques','ask','phrases'])}${grp('learn','book',XX.learn,['islam','prophets','faith','myths','quran'])}${grp('share','gift',GL().s,['cards','blog','support'])}${grp('fun','game',FUN[lang],['games','kids'])}</nav>
+ <nav class="mnav">${link('home')}${grp('ramadan','moon',DU().g1,['minute','day','calendar','imsak','days','world','dict','ramadan'])}${grp('guests','guide',DU().g2,['howto','guide','openiftar','mosques','phrases'])}${grp('islam','mosque',DU().g3,['simple','door','ask','prophets','faith','quran','myths','islam'])}${grp('share','gift',DU().g4,['cards','stories','blog','games','kids','support'])}</nav>
  <nav class="jn">${link('join')}</nav>
  <div class="promo"><b>${esc(XX.promoT)}</b><p>${esc(XX.promoS)}</p><a href="#days" data-act="lastten">${esc(XX.promoL)}${ico('chev','fl')}</a></div>
  <div class="ssearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="ssrch" class="srch" type="search" autocomplete="off" placeholder="${esc(XX.search)}"><span class="kbd">/</span></label><div class="sres"></div></div>
@@ -1338,12 +1395,13 @@ V.home=()=>{const c=curDay(),wk=c?S.week:0,w=[[1,7],[8,14],[15,21],[22,30]][wk],
  return `<section class="hm"><div class="hmc pat">
   <span class="eb2">${esc(XX.badge)}</span>
   <h2 class="hmt">${esc(XX.t1)} <span>${esc(XX.t2)}${XX.t3?' '+esc(XX.t3):''}</span></h2>
-  <p class="hmp">${esc(XX.heroP)}</p>
+  <p class="hmp">${esc(DU().heroP)}</p>
   <div class="hcd" aria-live="polite"><div><b id="cd">–</b><small>${esc(H.dd)}</small></div><div><b id="ch">–</b><small>${esc(H.hh)}</small></div><div><b id="cm">–</b><small>${esc(H.mm)}</small></div><div class="hd2"><strong>${esc(XX.cdLabel)}</strong><em id="cdn"></em></div></div>
-  <div class="hcta"><a class="b1" href="#ramadan">${esc(H.learn)}</a><a class="b2" href="#guide" data-g="iftar">${esc(H.guide)}</a></div>
+  <div class="hcta"><a class="b1" href="#minute">${esc(H.learn)}</a><a class="b2" href="#simple">${esc(DU().learnIslam)}</a></div>
  </div>
  <div class="hma"><div class="orb"><span class="glo"></span><span class="r1"></span><span class="r2"></span><span class="r3"></span><div class="core"><img src="mark-purple.png" alt=""></div></div>${(()=>{const T={en:['Calendar','Timetable','Cards','Mosques','Kids','Blog'],ar:['التقويم','الإمساكية','البطاقات','المساجد','الأطفال','المدونة'],fr:['Calendrier','Horaires','Cartes','Mosquées','Enfants','Blog'],es:['Calendario','Horario','Tarjetas','Mezquitas','Niños','Blog']}[lang];return ['calendar','imsak','cards','mosques','kids','blog'].map((v,k)=>{const a=(-90+k*60)*Math.PI/180;return `<a class="onode" href="#${v}" style="left:${50+38*Math.cos(a)}%;top:${50+40*Math.sin(a)}%"><span>${ico(NAVI[v])}</span><b>${esc(T[k])}</b></a>`}).join('')})()}</div></section>
  <nav class="qa" aria-label="${esc(XX.qa)}">${qa.map(([v,i,cl,t])=>`<a href="#${v}" class="${cl}"><span>${ico(i)}</span>${esc(t)}</a>`).join('')}</nav>
+ <section class="jny"><div class="jnh"><b>${esc(DU().journey)}</b><p>${esc(DU().invite)}</p></div><div class="jns">${['minute','door','simple','ask','faith'].map((v,k)=>`<a href="#${v}"><span>${k+1}</span><b>${esc(DU().jsteps[k])}</b></a>`).join('')}</div></section>
  <section class="sec"><div class="sh"><div><h2>${esc(c?H.todayNow:XX.weekT)}</h2></div><a href="#days">${esc(XX.seeAll)}</a></div><div class="hs">${Array.from({length:w[1]-w[0]+1},(_,i)=>dayCard(w[0]+i)).join('')}</div></section>
  <section class="sec"><div class="sh"><div><h2>${esc(H.exploreT)}</h2></div></div><div class="lst">${['ramadan','islam','myths','support'].map((v,k)=>`<a href="#${v}"><span class="li ${['c1','c2','c3','c4'][k]}">${ico(NAVI[v])}</span><span class="lt"><b>${esc(H.tiles[k][0])}</b><span>${esc(H.tiles[k][1])}</span></span>${ico('chev','fl cv')}</a>`).join('')}</div></section>
  <section class="sec two"><div><div class="sh"><div><h2>${esc(XX.mini)}</h2></div></div><div class="mini">${[[XX.eid,XX.eidD],[XX.k1,XX.k1v],[XX.k2,XX.k2v],[XX.k3,XX.k3v]].map((x,i)=>`<button data-act="glance" data-i="${i}"><span>${esc(x[0])}</span><b>${esc(x[1])}</b><i>${ico('chev','fl')}</i></button>`).join('')}</div></div>
@@ -1664,6 +1722,54 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   const c=await getDB();if(c){try{const ref=c.db.doc('questions/'+c.id),s=await ref.get(),items=s.exists&&Array.isArray(s.data().items)?s.data().items.slice():[];items.push(item);await ref.set({items:items.slice(-20)})}catch(err){}}
   render(true);toast(U.qSent);return}
 });
+
+/* ===== v24: discover ===== */
+const DS=window.DISC,DU=()=>DS.ui[lang];
+Object.assign(NAVI,{minute:'clock',day:'moon',dict:'chat',world:'globe',howto:'heart',simple:'mosque',door:'q',stories:'pen'});
+Object.assign(TTX,{minute:()=>DU().minute,day:()=>DU().day,dict:()=>DU().dict,world:()=>DU().world,howto:()=>DU().howto,simple:()=>DU().simple,door:()=>DU().door,stories:()=>DU().stories});
+/* Ramadan in a minute (stories) */
+S.mt=0;S.ms=0;
+V.minute=()=>{const U=DU(),T=DS.minute[S.mt],sl=T.s[lang];
+ return phead(U.g1,U.minute,U.minuteS)+`<div class="chips mtabs" style="margin-top:12px">${DS.minute.map((m,i)=>`<button data-act="mtab" data-i="${i}" class="${i===S.mt?'on':''}">${m.e} ${esc(m.t[lang])}</button>`).join('')}</div>
+ <div class="story" data-act="mnext"><div class="sbars">${sl.map((_,i)=>`<i class="${i<S.ms?'done':i===S.ms?'cur':''}"></i>`).join('')}</div><div class="se">${T.e}</div><h3>${esc(T.t[lang])}</h3><p>${esc(sl[S.ms])}</p><span class="stap">${esc(U.tap)} ${ico('chev','fl')}</span></div>`};
+/* A day in Ramadan */
+S.dk=0;
+const dayScene=()=>{const d=DS.day[S.dk];return `<div class="dsky" style="--a:${d.sky[0]};--b:${d.sky[1]}"><span class="dtm">${d.tm}</span><span class="dem">${d.e}</span><svg class="dcity" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 80V52h30V38h18v14h22V30l14-12 14 12v22h26V40h40V26c0-10 10-18 20-18s20 8 20 18v14h34V48h22V34h16v18h30V44h28v36z" fill="rgba(10,4,18,.55)"/></svg></div><div class="dtx"><h3>${esc(d.t[lang])}</h3><p>${esc(d.x[lang])}</p></div>`};
+V.day=()=>{const U=DU();return phead(U.g1,U.day,U.dayS)+`<div class="dayw"><div id="dscene">${dayScene()}</div><input type="range" id="dslider" min="0" max="${DS.day.length-1}" step="1" value="${S.dk}" aria-label="${esc(U.day)}"><div class="dticks">${DS.day.map((d,i)=>`<button data-act="dk" data-i="${i}" class="${i===S.dk?'on':''}">${d.e}<small>${esc(d.t[lang])}</small></button>`).join('')}</div></div>`};
+/* Dictionary */
+S.dq='';
+const dictList=()=>{const q=norm(S.dq.toLowerCase());return DS.dict.filter(w=>!q||norm((w[0]+' '+w[1]+' '+w[2][lang]).toLowerCase()).includes(q)).map(w=>`<div class="dw"><div class="dwh"><b lang="ar">${esc(w[0])}</b><span>${esc(w[1])}</span><button class="say" data-act="dsay" data-w="${esc(w[0].split(' / ')[0])}" aria-label="listen">${ico('chat')}</button></div><p>${esc(w[2][lang])}</p></div>`).join('')};
+V.dict=()=>{const U=DU();return phead(U.g1,U.dict,U.dictS)+`<label class="dsrch">${ico('search')}<input id="dictq" type="search" placeholder="${esc(U.dictPh)}" value="${esc(S.dq)}"></label><div class="dgrid2" id="dlist">${dictList()}</div>`};
+/* World */
+V.world=()=>{const U=DU();return phead(U.g1,U.world,U.worldS)+`<div class="grid" style="margin-top:12px">${DS.world.map(c=>`<div class="wc"><div class="wch"><span class="fl2">${c.f}</span><b>${esc(c.n[lang])}</b></div><p><span class="wl">${esc(U.custom)}</span>${esc(c.c[lang])}</p><p class="wf"><span class="wl">${esc(U.food)}</span>${esc(c.d[lang])}</p></div>`).join('')}</div>`};
+/* How to take part */
+V.howto=()=>{const U=DU();return phead(U.g2,U.howto,U.howtoS)+`<div class="grid" style="margin-top:12px">${DS.howto.map(h=>`<a class="hw" href="#${h.v}"><span class="he">${h.e}</span><b>${esc(h.t[lang])}</b><p>${esc(h.x[lang])}</p></a>`).join('')}</div>`};
+/* Islam simply */
+V.simple=()=>{const U=DU();return phead(U.g3,U.simple,U.simpleS)+`<div class="grid" style="margin-top:12px">${DS.simple.map(s=>`<div class="smp"><span class="he">${s.e}</span><b>${esc(s.t[lang])}</b><p>${esc(s.x[lang])}</p></div>`).join('')}</div>
+ <div class="invite"><p>${esc(U.invite)}</p><div class="ib"><a class="b1" href="#door">${esc(U.door)}</a><a class="b2" href="#ask">${esc(FU().ask)}</a></div></div>`};
+/* A question opens a door */
+S.dq2=-1;
+V.door=()=>{const U=DU(),i=S.dq2;const qs=`<div class="dqs">${DS.door.map((d,k)=>`<button data-act="dopen" data-i="${k}" class="${k===i?'on':''}">${ico('q')}<span>${esc(d.q[lang])}</span></button>`).join('')}</div>`;
+ if(i<0)return phead(U.g3,U.door,U.doorS)+qs;const d=DS.door[i];
+ const panel=(n,ic,t,body,cls)=>`<div class="dp ${cls||''}"><span class="dpn">${n}</span><div><b>${ico(ic)}${esc(t)}</b>${body}</div></div>`;
+ return phead(U.g3,U.door,U.doorS)+qs+`<div class="dpanel"><h3 class="dqh">${esc(d.q[lang])}</h3>
+ ${panel(1,'chat',U.ans,`<p>${esc(d.a[lang])}</p>`)}${panel(2,'heart',U.scene,`<p>${esc(d.s[lang])}</p>`)}${panel(3,'book',U.src,`<p class="${lang==='ar'?'aya2':''}">${esc(d.r[lang])}</p>`)}
+ ${panel(4,'chev',U.next,`<div class="dnx">${d.n.map(v=>`<a href="#${v}">${ico(NAVI[v]||'chev')}${esc(ttl(v))}</a>`).join('')}${i<DS.door.length-1?`<button data-act="dopen" data-i="${i+1}">${esc(DS.door[i+1].q[lang])}</button>`:''}</div>`,'nx')}</div>`};
+/* Stories */
+V.stories=()=>{const U=DU(),sent=LS.get('mr-stsent',0);setTimeout(loadStories,0);
+ return phead(U.g4,U.stories,U.storiesS)+`<div id="stlist"><p class="note ctr">${esc(U.sNone)}</p></div><div class="jform" style="margin-top:12px">${sent?`<p class="jmsg ok">${esc(U.sSent)}</p>`:`<label class="f">${esc(U.sName)}<input id="stn" type="text" maxlength="30"></label><label class="f">${esc(U.sCountry)}<input id="stc" type="text" maxlength="60"></label><label class="f">${esc(U.sText)}<textarea id="stt" rows="5" maxlength="1200"></textarea></label><button class="jbtn" data-act="stsend">${ico('pen')}${esc(U.sSend)}</button><p class="jmsg" id="stmsg"></p>`}</div>`};
+async function loadStories(){const c=await getDB();if(!c||!$('#stlist'))return;try{const rows=(await c.db.collection('stories_ok').get()).docs.map(d=>d.data()).filter(r=>r.text);if(rows.length)$('#stlist').innerHTML=`<div class="grid">${rows.map(r=>`<div class="smp"><p>${esc(r.text)}</p><b style="font-size:13px;color:#9a6d1e">${esc((r.name||'')+(r.city?' · '+r.city:''))}</b></div>`).join('')}</div>`}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='mtab'){S.mt=+b.dataset.i;S.ms=0;render(true);return}
+ if(a==='mnext'){const n=DS.minute[S.mt].s[lang].length;if(S.ms<n-1)S.ms++;else{S.ms=0;S.mt=(S.mt+1)%DS.minute.length}render(true);return}
+ if(a==='dk'){S.dk=+b.dataset.i;$('#dscene').innerHTML=dayScene();$('#dslider').value=S.dk;document.querySelectorAll('.dticks button').forEach((x,j)=>x.classList.toggle('on',j===S.dk));return}
+ if(a==='dsay'){speak(b.dataset.w,'ar-SA');return}
+ if(a==='dopen'){S.dq2=+b.dataset.i;render(true);setTimeout(()=>{const p=$('.dpanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},50);return}
+ if(a==='stsend'){const t=$('#stt').value.trim(),m=$('#stmsg');if(t.length<20){m.textContent=FU().short;m.className='jmsg err';return}b.disabled=true;
+  const rec={name:$('#stn').value.trim(),city:$('#stc').value.trim(),text:t,lang,at:Date.now()};const c=await getDB();if(c){try{await c.db.doc('stories/'+c.id).set(rec)}catch(err){}}LS.set('mr-stsent',1);render(true);toast(DU().sSent);return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='dslider'){S.dk=+e.target.value;$('#dscene').innerHTML=dayScene();document.querySelectorAll('.dticks button').forEach((x,j)=>x.classList.toggle('on',j===S.dk))}
+ if(e.target.id==='dictq'){S.dq=e.target.value;$('#dlist').innerHTML=dictList()}});
 
 document.addEventListener('click',e=>{
  const g=e.target.closest('a[data-g]');if(g)S.guide=g.dataset.g;
