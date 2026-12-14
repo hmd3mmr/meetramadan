@@ -1061,7 +1061,8 @@ html[data-mode=dark]{background:#1a0d28!important}
 body{background-color:var(--bg)!important;min-height:100vh;overflow-x:hidden}
 @media(max-width:1099px){.side{visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}.side.on{visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}}
 .top{padding-top:env(safe-area-inset-top)!important}
-.mnav{padding-top:10px!important}
+.mnav{padding-top:8px!important}
+.side .lbl+nav.mnav{padding-top:2px!important}
 .mgh{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 14px;border-radius:12px;font-weight:700;font-size:15px;color:inherit;text-align:start}
 .mgh svg.i{width:20px;height:20px;color:var(--gold)}
 .mgh span{flex:1}
@@ -1079,6 +1080,9 @@ html:not([data-mode=dark]) .tabbar{background:#ffffff!important;backdrop-filter:
 html[data-mode=dark] .top,html[data-mode=dark] .tabbar{background:#1a0d28!important;backdrop-filter:none!important}
 body::before{content:"";position:fixed;left:0;right:0;top:-120px;height:120px;background:#fff;z-index:60}
 html[data-mode=dark] body::before{background:#1a0d28}
+.side nav.quick a span{font-weight:700!important}
+.side nav.quick a svg.i{color:var(--gold)!important}
+.side nav.quick a.on svg.i{color:var(--blue)!important}
 </style>
 
 <aside class="side pat" id="side"></aside>
@@ -1290,11 +1294,12 @@ async function drawCard(){const el=$('#cimg');if(!el)return;const list=S.ccat===
 function chrome(){
  const TT=v=>ttl(v);
  const IMP=['calendar','imsak','cards','openiftar','ask','prophets'];const link=v=>`<a href="#${v}" data-v="${v}" class="${IMP.includes(v)?'imp':''}">${ico(NAVI[v])}<span>${esc(TT(v))}</span></a>`;
- const GL=()=>({en:{r:'Ramadan',s:'Share'},ar:{r:'رمضان',s:'شارك'},fr:{r:'Ramadan',s:'Partager'},es:{r:'Ramadán',s:'Compartir'}})[lang];
+ const GL=()=>({en:{r:'Ramadan',s:'Share',all:'All sections'},ar:{r:'رمضان',s:'شارك',all:'كل الأقسام'},fr:{r:'Ramadan',s:'Partager',all:'Toutes les rubriques'},es:{r:'Ramadán',s:'Compartir',all:'Todas las secciones'}})[lang];
  const grp=(k,ic,lab,items)=>{const key='g_'+k;if(items.includes(S.view))OPEN[key]=true;const op=!!OPEN[key];return `<div class="xg mg ${op?'op':''} ${items.includes(S.view)?'act':''}"><button class="mgh" data-exp="${key}" aria-expanded="${op}">${ico(ic)}<span>${esc(lab)}</span><em>${items.length}</em>${ico('down')}</button><div class="xs mgs">${items.map(link).join('')}</div></div>`};
  const exp=(v,tabs,ids)=>`<div class="xg ${OPEN[v]?'op':''}"><div class="xr">${link(v)}<button class="xb" data-exp="${v}" aria-expanded="${!!OPEN[v]}"><span>${tabs.length}</span>${ico('down')}</button></div><div class="xs">${tabs.map((t,i)=>`<a href="#${v}" data-sub="${v}:${ids[i]}">${esc(t)}</a>`).join('')}</div></div>`;
  $('#side').innerHTML=`<div class="sbhead"><a class="sbrand" href="#home" aria-label="${esc(L.brand)}"><img class="lg-l" src="${LG('purple')}" alt="${esc(L.brand)}"><img class="lg-d" src="${LG('white')}" alt=""></a><button class="sclose" id="sclose" aria-label="${esc(XX.close)}">${ico('x')}</button></div>
- <nav class="mnav">${link('home')}${grp('ramadan','moon',GL().r,['calendar','imsak','days','ramadan'])}${grp('guests','guide',XX.guests,['guide','openiftar','mosques','ask','phrases'])}${grp('learn','book',XX.learn,['islam','prophets','faith','myths','quran'])}${grp('share','gift',GL().s,['cards','blog','support'])}${grp('fun','game',FUN[lang],['games','kids'])}</nav>
+ <nav class="mnav quick">${link('home')}${['calendar','imsak','cards','guide','openiftar','ask','prophets','quran'].map(link).join('')}</nav>
+ <div class="lbl">${esc(GL().all)}</div><nav class="mnav">${grp('ramadan','moon',GL().r,['calendar','imsak','days','ramadan'])}${grp('guests','guide',XX.guests,['guide','openiftar','mosques','ask','phrases'])}${grp('learn','book',XX.learn,['islam','prophets','faith','myths','quran'])}${grp('share','gift',GL().s,['cards','blog','support'])}${grp('fun','game',FUN[lang],['games','kids'])}</nav>
  <nav class="jn">${link('join')}</nav>
  <div class="promo"><b>${esc(XX.promoT)}</b><p>${esc(XX.promoS)}</p><a href="#days" data-act="lastten">${esc(XX.promoL)}${ico('chev','fl')}</a></div>
  <div class="ssearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="ssrch" class="srch" type="search" autocomplete="off" placeholder="${esc(XX.search)}"><span class="kbd">/</span></label><div class="sres"></div></div>
