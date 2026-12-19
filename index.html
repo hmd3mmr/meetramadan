@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" id="tcol">
-<link rel="icon" href="mark-purple.png"><meta name="description" content="Meet Ramadan — رمضان يجمعنا: an awareness platform about Ramadan for everyone."><meta property="og:title" content="Meet Ramadan · رمضان يجمعنا"><meta property="og:image" content="https://meetramadan.com/logo-purple.png">
+<link rel="icon" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="description" content="Meet Ramadan — رمضان يجمعنا: an awareness platform about Ramadan for everyone."><meta property="og:title" content="Meet Ramadan · رمضان يجمعنا"><meta property="og:image" content="https://meetramadan.com/icon-512.png">
 <title>Meet Ramadan</title>
 <meta name="claude:search" content="Meet Ramadan (رمضان يجمعنا) is a multilingual Ramadan awareness platform in English, Arabic, French and Spanish, built like a professional data dashboard. It has a dark navy sidebar and top bar with search, a large navy hero card with a countdown and an ask box that searches all content, white indicator-style cards with icons, a 30-day calendar, guest guides, sections on Ramadan and Islam, myths, support tips and three games, in navy, white and gold.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
@@ -1299,7 +1299,9 @@ const PB=[
 [4,'من العايدين',"Min al-'aideen",'May you see many more Eids','تهنئة شائعة بالعيد',"Puissiez-vous voir encore de nombreux Aïds",'Que vivas muchos más Eids'],
 [4,'عيدية','Eidiya','A gift of money for children at Eid','مال يُهدى للأطفال في العيد',"Un cadeau d'argent pour les enfants à l'Aïd",'Un regalo de dinero para los niños en el Eid']];
 const VLANG={en:'en-US',ar:'ar-SA',fr:'fr-FR',es:'es-ES'};
-function speak(text,code){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined'){toast(XX.noVoice);return}
+const AMAP={"رمضانمبارك": 0, "رمضانكريم": 1, "كلعاموأنتمبخير": 2, "السلامعليكم": 3, "وعليكمالسلام": 4, "أهلاوسهلا": 5, "صحتين": 6, "تقبلالله": 7, "اللهيعطيكالعافية": 8, "شكراجزيلا": 9, "أناصائمأناصائمة": 10, "إفطار": 11, "سحور": 12, "تمر": 13, "إنشاءالله": 14, "الحمدلله": 15, "ماشاءالله": 16, "جزاكاللهخيرا": 17, "تراويح": 18, "ليلةالقدر": 19, "أذان": 20, "عيدمبارك": 21, "عيدكممبارك": 22, "منالعايدين": 23, "عيدية": 24, "هلال": 25, "فانوس": 26, "مسجد": 27, "نجمة": 28, "ماء": 29, "هدية": 30, "شكرا": 31, "رمضان": 32, "صيام": 33, "إمساك": 34, "الفجر": 35, "المغرب": 36, "قيامالليل": 37, "اعتكاف": 38, "زكاةالفطر": 39, "عيدالفطر": 40, "صدقة": 41, "دعاء": 42, "تقوى": 43, "نية": 44};let _au=null;
+function playVoice(text){const k=String(text||'').replace(/[\u064B-\u0652\u0670.،,\/ ]/g,'');const i=AMAP[k];if(i===undefined)return false;try{if(window.speechSynthesis)speechSynthesis.cancel();if(_au){_au.pause()}_au=new Audio('a'+i+'.mp3');const p=_au.play();if(p&&p.catch)p.catch(()=>{});return true}catch(e){return false}}
+function speak(text,code){if(String(code||'').startsWith('ar')&&playVoice(text))return;const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==='undefined'){toast(XX.noVoice);return}
  try{ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=.85;const vs=ss.getVoices();const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(code.slice(0,2)));if(v)u.voice=v;else if(vs.length&&code.startsWith('ar')){toast(XX.noVoice)}ss.speak(u)}catch(e){toast(XX.noVoice)}}
 const pMean=x=>({en:x[3],ar:x[4],fr:x[5],es:x[6]})[lang];
 
@@ -1345,7 +1347,7 @@ async function drawCard(){const el=$('#cimg');if(!el)return;const list=S.ccat===
   if(x[2]){orn(yb-44,70);g.direction='rtl';g.font='500 30px Qomra, sans-serif';g.fillStyle=P.acc;g.fillText(x[2],W/2,yb)}}
  let snap=null;try{snap=g.getImageData(0,0,W,H)}catch(e){}
  const lg=await ldImg(LG(P.dark?'white':(P.logoP?'purple':'purple')));
- if(lg){const lw=250,lh2=lw*lg.height/lg.width;g.drawImage(lg,W/2-lw/2,ab+44,lw,lh2)}
+ if(lg){const lw=360,lh2=lw*lg.height/lg.width;g.drawImage(lg,W/2-lw/2,ab+44,lw,lh2)}
  g.direction='ltr';g.textAlign='center';g.font='600 26px Lexend, sans-serif';g.fillStyle=P.dark?'rgba(255,255,255,.7)':'rgba(42,21,64,.6)';g.fillText('@meetramadan',W/2,H-(story?70:34));
  try{el.src=cv.toDataURL('image/jpeg',.92)}catch(e){if(snap){const c2=document.createElement('canvas');c2.width=W;c2.height=H;c2.getContext('2d').putImageData(snap,0,0);el.src=c2.toDataURL('image/jpeg',.92)}}}
 /* ---------- chrome ---------- */
@@ -1824,6 +1826,9 @@ root.lang=lang;root.dir=L.meta.dir;root.dataset.lf=(lang==='fr'||lang==='es')?'l
 chrome();route();
 }
 </script>
-<style>html[dir=ltr] .bk{transform:scaleX(-1)}html[dir=rtl] .fl.bk{transform:none}</style>
+<style>html[dir=ltr] .bk{transform:scaleX(-1)}html[dir=rtl] .fl.bk{transform:none}/* v25 logo */
+.tmark img{height:24px!important;max-width:58vw}
+.sbrand img{max-height:34px}
+</style>
 </body>
 </html>
