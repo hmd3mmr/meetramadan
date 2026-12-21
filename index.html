@@ -32,7 +32,7 @@ html[dir=rtl] .fl{transform:scaleX(-1)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
- <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z"/><path d="M19 16v4M17 18h4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-abc" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
  <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.3M12 16.8h.01"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.2 4.7 2.8 1.1-1.6 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2-1.5 4.7-9 9.3-9 9.3z"/></symbol>
@@ -1357,7 +1357,7 @@ function chrome(){
  const grp=(k,ic,lab,items)=>{const key='g_'+k;if(items.includes(S.view))OPEN[key]=true;const op=!!OPEN[key];return `<div class="xg mg ${op?'op':''} ${items.includes(S.view)?'act':''}"><button class="mgh" data-exp="${key}" aria-expanded="${op}">${ico(ic)}<span class="mgt"><b>${esc(lab)}</b><small>${items.slice(0,3).map(v=>esc(TT(v))).join(' · ')}</small></span><em>${items.length}</em>${ico('down')}</button><div class="xs mgs">${items.map(link).join('')}</div></div>`};
  const exp=(v,tabs,ids)=>`<div class="xg ${OPEN[v]?'op':''}"><div class="xr">${link(v)}<button class="xb" data-exp="${v}" aria-expanded="${!!OPEN[v]}"><span>${tabs.length}</span>${ico('down')}</button></div><div class="xs">${tabs.map((t,i)=>`<a href="#${v}" data-sub="${v}:${ids[i]}">${esc(t)}</a>`).join('')}</div></div>`;
  $('#side').innerHTML=`<div class="sbhead"><a class="sbrand" href="#home" aria-label="${esc(L.brand)}"><img class="lg-l" src="${LG('purple')}" alt="${esc(L.brand)}"><img class="lg-d" src="${LG('white')}" alt=""></a><button class="sclose" id="sclose" aria-label="${esc(XX.close)}">${ico('x')}</button></div>
- <nav class="mnav">${link('home')}${grp('ramadan','moon',DU().g1,['minute','day','calendar','imsak','days','world','dict','ramadan'])}${grp('guests','guide',DU().g2,['howto','guide','openiftar','mosques','phrases'])}${grp('islam','mosque',DU().g3,['simple','door','ask','prophets','faith','quran','myths','islam'])}${grp('share','gift',DU().g4,['cards','stories','blog','games','kids','support'])}</nav>
+ <nav class="mnav">${link('home')}${link('explore')}${GRPS.map(([k,ic,g,items])=>`<a href="#x-${k}" data-v="x-${k}" class="mgl ${(items.includes(S.view)||(S.view==='explore'&&S.xg===k))?'on':''}">${ico(ic)}<span class="mgt"><b>${esc(DU()[g])}</b><small>${items.slice(0,3).map(v=>esc(TT(v))).join(' · ')}</small></span><em>${items.length}</em></a>`).join('')}</nav>
  <nav class="jn">${link('join')}</nav>
  <div class="promo"><b>${esc(XX.promoT)}</b><p>${esc(XX.promoS)}</p><a href="#days" data-act="lastten">${esc(XX.promoL)}${ico('chev','fl')}</a></div>
  <div class="ssearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="ssrch" class="srch" type="search" autocomplete="off" placeholder="${esc(XX.search)}"><span class="kbd">/</span></label><div class="sres"></div></div>
@@ -1368,12 +1368,12 @@ function chrome(){
  $('#fol').innerHTML=`<svg class="i"><use href="#s-ig"/></svg>${esc(XX.follow)}`;
  $('#mode').setAttribute('aria-label',XX.dark);
  $('#cntchip').innerHTML=`<span class="u">${ico('moon')}</span>${curDay()?L.ui.day+' '+curDay():daysLeft()+' '+esc(XX.days)}`;
- $('#tabbar').innerHTML=['home','days','guide','games'].map(v=>`<a href="#${v}" data-v="${v}">${ico(NAVI[v])}<span>${esc(L.nav[v])}</span></a>`).join('')+`<button id="tmenu">${ico('menu')}<span>${esc(XX.more)}</span></button>`;
+ $('#tabbar').innerHTML=['home','explore','days','games'].map(v=>`<a href="#${v}" data-v="${v}">${ico(NAVI[v])}<span>${esc(v==='explore'?EXU().tab:L.nav[v])}</span></a>`).join('')+`<button id="tmenu">${ico('menu')}<span>${esc(XX.more)}</span></button>`;
  $('#tmenu').addEventListener('click',openNav);
  buildIdx();addIdx();marks();
 }
 function renderTicker(){const t=$('#ticker');if(LS.get('mr-tick',0)){t.hidden=true;return}t.hidden=false;const items=L.facts.map(f=>`<span>${esc(f)}</span><i>◆</i>`).join('');t.innerHTML=`<span class="tl"><b></b>${esc(XX.did)}</span><div class="trk"><div class="mv">${items}${items}</div></div><button class="tclose" data-act="tclose" aria-label="${esc(XX.close)}">${ico('x')}</button>`}
-function marks(){document.querySelectorAll('#side nav a,#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
+function marks(){document.querySelectorAll('#side nav a,#tabbar a').forEach(a=>{const d=a.dataset.v||'';if(d.startsWith('x-')){const g=(typeof GRPS!=='undefined'?GRPS:[]).find(x=>x[0]===d.slice(2));a.classList.toggle('on',!!g&&(g[3].includes(S.view)||(S.view==='explore'&&S.xg===g[0])))}else a.classList.toggle('on',d===S.view||(d==='explore'&&S.view==='explore'&&!S.xg))});
  const tt=ttl(S.view);$('#ttl').textContent=S.view==='home'?L.brand:tt;document.title=S.view==='home'?L.brand:tt+' | '+L.brand}
 function openNav(){$('#side').classList.add('on');$('#dscrim').classList.add('on')}
 function closeNav(){$('#side').classList.remove('on');$('#dscrim').classList.remove('on')}
@@ -1499,7 +1499,7 @@ function closeDay(){if(S.open===0){$('#sheet').classList.remove('on');$('#scrim'
 const dayText=n=>{const d=L.days.items[n-1];return `${L.ui.day} ${n}: ${d[1]}\n${d[2]}\n\nmeetramadan.com | @meetramadan`};
 
 function render(keep){const y=scrollY;$('#main').innerHTML=`<div class="view">${V[S.view]()}</div>${footer()}`;marks();tick();if(S.view==='cards')drawCard();if(keep)window.scrollTo(0,y);document.querySelectorAll('.chips .on').forEach(c=>{const p=c.parentElement;p.scrollLeft+=c.getBoundingClientRect().left-p.getBoundingClientRect().left-16});S.faq=-1}
-function route(){let h=location.hash.slice(1);if(/^post-\d+$/.test(h)){S.post=+h.slice(5);h='post'}const v=V[h]?h:'home';const ch=v!==S.view||v==='post';S.view=v;if(v!=='games')S.game=null;if(S.open>=0){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");S.open=-1}closeNav();render();if(ch)window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(/^post-\d+$/.test(h)){S.post=+h.slice(5);h='post'}S.xg=null;if(/^x-[a-z]+$/.test(h)){S.xg=h.slice(2);h='explore'}const v=V[h]?h:'home';const ch=v!==S.view||v==='post';S.view=v;if(v!=='games')S.game=null;if(S.open>=0){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");S.open=-1}closeNav();render();if(S.xg){setTimeout(()=>{const el=document.getElementById('x-'+S.xg);if(el){const y=el.getBoundingClientRect().top+scrollY-(($('.top')||{}).offsetHeight||0)-10;scrollTo(0,y)}},30)}else if(ch)window.scrollTo(0,0)}
 function langURL(){try{if(/(^|\.)meetramadan\.com$/.test(location.hostname)){const u='/'+lang+'/'+location.hash;if(location.pathname+location.search+location.hash!==u)history.replaceState(history.state,'',u)}}catch(e){}}
 function setLang(k){lang=k;setTimeout(langURL,0);L=window.LANG[k];XX=X[k];LS.set('mr-lang',k);root.lang=k;root.dir=L.meta.dir;root.dataset.lf=(k==='fr'||k==='es')?'latin':'';if(S.game)G[S.game].start();chrome();render(true);if(S.open>0)openDay(S.open)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
@@ -1773,6 +1773,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 document.addEventListener('input',e=>{if(e.target.id==='dslider'){S.dk=+e.target.value;$('#dscene').innerHTML=dayScene();document.querySelectorAll('.dticks button').forEach((x,j)=>x.classList.toggle('on',j===S.dk))}
  if(e.target.id==='dictq'){S.dq=e.target.value;$('#dlist').innerHTML=dictList()}});
 
+
+/* ===== v26 explore ===== */
+const GRPS=[['ramadan','moon','g1',['minute','day','calendar','imsak','days','world','dict','ramadan']],['guests','guide','g2',['howto','guide','openiftar','mosques','phrases']],['islam','mosque','g3',['simple','door','ask','prophets','faith','quran','myths','islam']],['share','gift','g4',['cards','stories','blog','games','kids','support']]];
+Object.assign(NAVI,{explore:'grid',minute:'play',day:'sun',calendar:'cal',imsak:'clock',days:'list',world:'globe',dict:'abc',ramadan:'moon',howto:'hand',guide:'compass',openiftar:'plate',mosques:'pin',phrases:'chat',simple:'leaf',door:'bulb',ask:'q',prophets:'users',faith:'sparkle',quran:'book',myths:'scale',islam:'mosque',cards:'cards',stories:'pen',blog:'doc',games:'game',kids:'star',support:'heart'});
+const EXU=()=>({ar:{k:'كل الأقسام',t:'استكشف المنصة',s:'كل أقسام رمضان يجمعنا بمكان واحد.',tab:'الأقسام'},en:{k:'All sections',t:'Explore the platform',s:'Every section of Meet Ramadan in one place.',tab:'Sections'},fr:{k:'Toutes les rubriques',t:'Explorer la plateforme',s:'Toutes les rubriques de Meet Ramadan au même endroit.',tab:'Rubriques'},es:{k:'Todas las secciones',t:'Explora la plataforma',s:'Todas las secciones de Meet Ramadan en un solo lugar.',tab:'Secciones'}})[lang];
+TTX.explore=()=>EXU().t;
+V.explore=()=>{const U=EXU();return phead(U.k,U.t,U.s)+GRPS.map(([k,ic,g,items])=>`<section class="exg ${S.xg===k?'hl':''}" id="x-${k}"><h3>${ico(ic)}<span>${esc(DU()[g])}</span><em>${items.length}</em></h3><div class="exgrid">${items.map(v=>`<a href="#${v}" class="ext"><span class="exi">${ico(NAVI[v]||'star')}</span><b>${esc(ttl(v))}</b></a>`).join('')}</div></section>`).join('')};
 document.addEventListener('click',e=>{
  const g=e.target.closest('a[data-g]');if(g)S.guide=g.dataset.g;
  const gm=e.target.closest('a[data-game]');if(gm){S.game=gm.dataset.game;G[S.game].start();if(location.hash==='#games'){render();scrollTo(0,0)}}
@@ -1829,6 +1836,29 @@ chrome();route();
 <style>html[dir=ltr] .bk{transform:scaleX(-1)}html[dir=rtl] .fl.bk{transform:none}/* v25 logo */
 .tmark img{height:24px!important;max-width:58vw}
 .sbrand img{max-height:34px}
+/* ===== v26 ===== */
+.top{padding-top:0!important}
+.tabbar{padding-bottom:max(2px,calc(env(safe-area-inset-bottom) - 16px))!important}
+main{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
+.tb{height:34px!important;min-width:34px!important;padding:0 10px!important;border-radius:10px!important}
+.tb.gold{padding:0 13px!important}
+.side nav.mnav a.mgl{display:flex!important;align-items:center;gap:12px;min-height:58px!important;height:auto!important;padding:6px 12px!important;border-radius:12px}
+.side nav.mnav a.mgl>svg.i{width:36px!important;height:36px!important;padding:8px;border-radius:11px;background:rgba(219,178,94,.14);color:var(--gold);flex:none}
+.side nav.mnav a.mgl em{font-style:normal;font-size:12px;font-weight:600;color:var(--faint);min-width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--chip)}
+.side nav.mnav a.mgl.on{background:rgba(127,96,160,.12)}
+.exg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px 20px;margin-top:16px}
+.exg.hl{border-color:var(--gold)}
+.exg h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 4px 16px}
+.exg h3 svg.i{width:22px;height:22px;color:var(--gold)}.exg h3 span{flex:1}
+.exg h3 em{font-style:normal;font-size:12px;color:var(--faint);background:var(--chip);border-radius:8px;padding:3px 8px}
+.exgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+@media(min-width:700px){.exgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ext{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:inherit;text-decoration:none}
+.exi{width:64px;height:64px;max-width:100%;aspect-ratio:1;border-radius:18px;display:grid;place-items:center;background:rgba(127,96,160,.1);border:1px solid rgba(127,96,160,.16);transition:.15s}
+.exi svg.i{width:26px;height:26px;color:var(--blue)}
+html[data-mode=dark] .exi{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}html[data-mode=dark] .exi svg.i{color:var(--gold2)}
+.ext b{font-size:12.5px;font-weight:600;line-height:1.3}
+.ext:active .exi{transform:scale(.94)}
 </style>
 <script>try{langURL()}catch(e){}</script></body>
 </html>
