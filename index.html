@@ -1368,8 +1368,7 @@ function chrome(){
  $('#fol').innerHTML=`<svg class="i"><use href="#s-ig"/></svg>${esc(XX.follow)}`;
  $('#mode').setAttribute('aria-label',XX.dark);
  $('#cntchip').innerHTML=`<span class="u">${ico('moon')}</span>${curDay()?L.ui.day+' '+curDay():daysLeft()+' '+esc(XX.days)}`;
- $('#tabbar').innerHTML=['home','explore','days','games'].map(v=>`<a href="#${v}" data-v="${v}">${ico(NAVI[v])}<span>${esc(v==='explore'?EXU().tab:L.nav[v])}</span></a>`).join('')+`<button id="tmenu">${ico('menu')}<span>${esc(XX.more)}</span></button>`;
- $('#tmenu').addEventListener('click',openNav);
+ $('#tabbar').innerHTML=['home','cards','days','games','explore'].map(v=>`<a href="#${v}" data-v="${v}">${ico(NAVI[v])}<span>${esc(v==='explore'?EXU().tab:v==='cards'?EXX[lang].tab2:L.nav[v])}</span></a>`).join('');
  buildIdx();addIdx();marks();
 }
 function renderTicker(){const t=$('#ticker');if(LS.get('mr-tick',0)){t.hidden=true;return}t.hidden=false;const items=L.facts.map(f=>`<span>${esc(f)}</span><i>◆</i>`).join('');t.innerHTML=`<span class="tl"><b></b>${esc(XX.did)}</span><div class="trk"><div class="mv">${items}${items}</div></div><button class="tclose" data-act="tclose" aria-label="${esc(XX.close)}">${ico('x')}</button>`}
@@ -1499,7 +1498,7 @@ function closeDay(){if(S.open===0){$('#sheet').classList.remove('on');$('#scrim'
 const dayText=n=>{const d=L.days.items[n-1];return `${L.ui.day} ${n}: ${d[1]}\n${d[2]}\n\nmeetramadan.com | @meetramadan`};
 
 function render(keep){const y=scrollY;$('#main').innerHTML=`<div class="view">${V[S.view]()}</div>${footer()}`;marks();tick();if(S.view==='cards')drawCard();if(keep)window.scrollTo(0,y);document.querySelectorAll('.chips .on').forEach(c=>{const p=c.parentElement;p.scrollLeft+=c.getBoundingClientRect().left-p.getBoundingClientRect().left-16});S.faq=-1}
-function route(){let h=location.hash.slice(1);if(/^post-\d+$/.test(h)){S.post=+h.slice(5);h='post'}S.xg=null;if(/^x-[a-z]+$/.test(h)){S.xg=h.slice(2);h='explore'}const v=V[h]?h:'home';const ch=v!==S.view||v==='post';S.view=v;if(v!=='games')S.game=null;if(S.open>=0){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");S.open=-1}closeNav();render();if(S.xg){setTimeout(()=>{const el=document.getElementById('x-'+S.xg);if(el){const y=el.getBoundingClientRect().top+scrollY-(($('.top')||{}).offsetHeight||0)-10;scrollTo(0,y)}},30)}else if(ch)window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1);if(/^post-\d+$/.test(h)){S.post=+h.slice(5);h='post'}S.xg=null;if(/^x-[a-z]+$/.test(h)){S.xg=h.slice(2);S.xf='all';h='explore'}const v=V[h]?h:'home';const ch=v!==S.view||v==='post';S.view=v;if(v!=='games')S.game=null;if(S.open>=0){$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");S.open=-1}closeNav();render();if(S.xg){setTimeout(()=>{const el=document.getElementById('x-'+S.xg);if(el){const y=el.getBoundingClientRect().top+scrollY-(($('.top')||{}).offsetHeight||0)-10;scrollTo(0,y)}},30)}else if(ch)window.scrollTo(0,0)}
 function langURL(){try{if(/(^|\.)meetramadan\.com$/.test(location.hostname)){const u='/'+lang+'/'+location.hash;if(location.pathname+location.search+location.hash!==u)history.replaceState(history.state,'',u)}}catch(e){}}
 function setLang(k){lang=k;setTimeout(langURL,0);L=window.LANG[k];XX=X[k];LS.set('mr-lang',k);root.lang=k;root.dir=L.meta.dir;root.dataset.lf=(k==='fr'||k==='es')?'latin':'';if(S.game)G[S.game].start();chrome();render(true);if(S.open>0)openDay(S.open)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
@@ -1780,6 +1779,17 @@ Object.assign(NAVI,{explore:'grid',minute:'play',day:'sun',calendar:'cal',imsak:
 const EXU=()=>({ar:{k:'كل الأقسام',t:'استكشف المنصة',s:'كل أقسام رمضان يجمعنا بمكان واحد.',tab:'الأقسام'},en:{k:'All sections',t:'Explore the platform',s:'Every section of Meet Ramadan in one place.',tab:'Sections'},fr:{k:'Toutes les rubriques',t:'Explorer la plateforme',s:'Toutes les rubriques de Meet Ramadan au même endroit.',tab:'Rubriques'},es:{k:'Todas las secciones',t:'Explora la plataforma',s:'Todas las secciones de Meet Ramadan en un solo lugar.',tab:'Secciones'}})[lang];
 TTX.explore=()=>EXU().t;
 V.explore=()=>{const U=EXU();return phead(U.k,U.t,U.s)+GRPS.map(([k,ic,g,items])=>`<section class="exg ${S.xg===k?'hl':''}" id="x-${k}"><h3>${ico(ic)}<span>${esc(DU()[g])}</span><em>${items.length}</em></h3><div class="exgrid">${items.map(v=>`<a href="#${v}" class="ext"><span class="exi">${ico(NAVI[v]||'star')}</span><b>${esc(ttl(v))}</b></a>`).join('')}</div></section>`).join('')};
+
+/* ===== v27 explore 2 ===== */
+const EXD={"ar": {"minute": "قصص قصيرة بشرائح سريعة", "day": "يوم صائم من الفجر للمغرب", "calendar": "الأيام بالتاريخين الهجري والميلادي", "imsak": "أوقات الإمساك والإفطار لمدينتك", "days": "لكل يوم من الشهر فكرة", "world": "كيف بيعيشوا رمضان بالعالم", "dict": "كلمات رمضان ومعانيها بالنطق", "ramadan": "الصيام والعادات والعشر الأواخر", "howto": "أفكار بسيطة لتشارك جيرانك وزملاءك", "guide": "آداب الإفطار والزيارة والعمل", "openiftar": "موائد مفتوحة للجميع", "mosques": "مساجد بترحّب بالزوار", "phrases": "تهاني وعبارات مع النطق", "simple": "أساسيات الإسلام بكلام بسيط", "door": "أسئلة شائعة وأجوبتها", "ask": "ابعت سؤالك وبيتجاوب بعد المراجعة", "prophets": "قصص الأنبياء باختصار", "faith": "أركان الإيمان وعالم الغيب", "quran": "آيات مختارة مع معانيها", "myths": "تصحيح أفكار شائعة", "islam": "العقيدة والعبادات والأخلاق", "cards": "صمّم بطاقة تهنئة وشاركها", "stories": "تجارب ناس حقيقيين مع رمضان", "blog": "مقالات طويلة ومعبّرة", "games": "اختبر معلوماتك بطريقة ممتعة", "kids": "كلمات وألعاب للصغار", "support": "كيف تدعم صديقك الصائم"}, "en": {"minute": "Short stories in quick slides", "day": "A fasting day from dawn to sunset", "calendar": "Every day in Hijri and Gregorian", "imsak": "Fasting and iftar times for your city", "days": "One idea for each day of the month", "world": "How Ramadan is lived worldwide", "dict": "Ramadan words with pronunciation", "ramadan": "Fasting, customs and the last ten nights", "howto": "Simple ways to join neighbours and colleagues", "guide": "Etiquette for iftar, visits and work", "openiftar": "Iftar tables open to everyone", "mosques": "Mosques that welcome visitors", "phrases": "Greetings with pronunciation", "simple": "The basics of Islam in plain words", "door": "Common questions, clear answers", "ask": "Send a question, answered after review", "prophets": "The prophets, briefly", "faith": "Pillars of faith and the unseen", "quran": "Selected verses and their meaning", "myths": "Clearing up common misconceptions", "islam": "Belief, worship and character", "cards": "Design a greeting card and share it", "stories": "Real people, real Ramadan stories", "blog": "Long-form articles", "games": "Test what you know, for fun", "kids": "Words and games for little ones", "support": "How to support a fasting friend"}, "fr": {"minute": "Petites histoires en diapositives", "day": "Une journée de jeûne, de l’aube au coucher", "calendar": "Chaque jour en hégirien et grégorien", "imsak": "Horaires du jeûne pour votre ville", "days": "Une idée pour chaque jour du mois", "world": "Le Ramadan à travers le monde", "dict": "Mots du Ramadan avec prononciation", "ramadan": "Jeûne, coutumes et dix dernières nuits", "howto": "Idées simples pour partager avec vos proches", "guide": "Savoir-vivre pour l’iftar et les visites", "openiftar": "Iftars ouverts à tous", "mosques": "Mosquées qui accueillent les visiteurs", "phrases": "Salutations avec prononciation", "simple": "Les bases de l’islam, simplement", "door": "Questions fréquentes et réponses", "ask": "Posez votre question, réponse après relecture", "prophets": "Les prophètes en bref", "faith": "Piliers de la foi et l’invisible", "quran": "Versets choisis et leur sens", "myths": "Idées reçues corrigées", "islam": "Croyance, culte et morale", "cards": "Créez une carte de vœux et partagez-la", "stories": "Témoignages de vraies personnes", "blog": "Articles de fond", "games": "Testez vos connaissances en jouant", "kids": "Mots et jeux pour les petits", "support": "Soutenir un ami qui jeûne"}, "es": {"minute": "Historias cortas en diapositivas", "day": "Un día de ayuno, del alba al ocaso", "calendar": "Cada día en hégira y gregoriano", "imsak": "Horarios de ayuno para tu ciudad", "days": "Una idea para cada día del mes", "world": "El Ramadán en el mundo", "dict": "Palabras del Ramadán con pronunciación", "ramadan": "Ayuno, costumbres y últimas diez noches", "howto": "Ideas sencillas para compartir con tu entorno", "guide": "Etiqueta para el iftar, visitas y trabajo", "openiftar": "Iftars abiertos a todos", "mosques": "Mezquitas que reciben visitantes", "phrases": "Saludos con pronunciación", "simple": "Lo básico del islam, en sencillo", "door": "Preguntas frecuentes y respuestas", "ask": "Envía tu pregunta, respuesta tras revisión", "prophets": "Los profetas, en breve", "faith": "Pilares de la fe y lo oculto", "quran": "Versículos escogidos y su sentido", "myths": "Ideas erróneas aclaradas", "islam": "Creencia, culto y carácter", "cards": "Diseña una tarjeta y compártela", "stories": "Historias de personas reales", "blog": "Artículos largos", "games": "Pon a prueba lo que sabes", "kids": "Palabras y juegos para peques", "support": "Cómo apoyar a un amigo que ayuna"}},EXX={"ar": {"all": "الكل", "q": "ابحث عن قسم أو موضوع…", "more": "روابط سريعة", "tab2": "البطاقات", "js": "كن جزءاً من مجتمع رمضان يجمعنا"}, "en": {"all": "All", "q": "Search a section or topic…", "more": "Quick links", "tab2": "Cards", "js": "Be part of the Meet Ramadan community"}, "fr": {"all": "Tout", "q": "Chercher une rubrique ou un sujet…", "more": "Liens rapides", "tab2": "Cartes", "js": "Rejoignez la communauté Meet Ramadan"}, "es": {"all": "Todo", "q": "Busca una sección o tema…", "more": "Enlaces rápidos", "tab2": "Tarjetas", "js": "Forma parte de la comunidad Meet Ramadan"}};
+V.explore=()=>{const U=EXU(),Dd=EXD[lang]||EXD.en,Xx=EXX[lang];const f=S.xf||'all';
+ const chips=`<div class="exchips"><button data-act="xf" data-k="all" class="${f==='all'?'on':''}">${ico('grid')}<span>${esc(Xx.all)}</span></button>${GRPS.map(([k,ic,g])=>`<button data-act="xf" data-k="${k}" class="${f===k?'on':''}">${ico(ic)}<span>${esc(DU()[g])}</span></button>`).join('')}</div>`;
+ const srch=`<div class="ssearch exsearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="esrch" class="srch" type="search" autocomplete="off" placeholder="${esc(Xx.q)}"></label><div class="sres"></div></div>`;
+ const secs=GRPS.filter(g=>f==='all'||g[0]===f).map(([k,ic,g,items])=>`<section class="exg ${S.xg===k?'hl':''}" id="x-${k}"><h3>${ico(ic)}<span>${esc(DU()[g])}</span><em>${items.length}</em></h3><div class="exgrid">${items.map(v=>`<a href="#${v}" class="ext"><span class="exi">${ico(NAVI[v]||'star')}</span><span class="ext2"><b>${esc(ttl(v))}</b><small>${esc(Dd[v]||'')}</small></span>${ico('chev','exch')}</a>`).join('')}</div></section>`).join('');
+ const extra=`<section class="exmore"><h3>${esc(Xx.more)}</h3><a class="exjoin" href="#join">${ico('user')}<span><b>${esc(ttl('join'))}</b><small>${esc(Xx.js||'')}</small></span>${ico('chev','exch')}</a><div class="socs exsocs">${SOC.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener" aria-label="${s[1]}"><svg class="i"><use href="#s-${s[0]}"/></svg></a>`).join('')}</div></section>`;
+ return phead(U.k,U.t,U.s)+srch+chips+`<div class="exwrap">${secs}</div>`+extra};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="xf"]');if(b){S.xf=b.dataset.k;S.xg=null;render();}},true);
+document.addEventListener('click',e=>{if(innerWidth<1100&&e.target.closest('#sbtn')){e.stopImmediatePropagation();e.preventDefault();if(S.view!=='explore')location.hash='explore';setTimeout(()=>{const i=$('#esrch');if(i){i.scrollIntoView({block:'center'});i.focus()}},250)}},true);
 document.addEventListener('click',e=>{
  const g=e.target.closest('a[data-g]');if(g)S.guide=g.dataset.g;
  const gm=e.target.closest('a[data-game]');if(gm){S.game=gm.dataset.game;G[S.game].start();if(location.hash==='#games'){render();scrollTo(0,0)}}
@@ -1859,6 +1869,53 @@ main{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
 html[data-mode=dark] .exi{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}html[data-mode=dark] .exi svg.i{color:var(--gold2)}
 .ext b{font-size:12.5px;font-weight:600;line-height:1.3}
 .ext:active .exi{transform:scale(.94)}
+/* ===== v27 ===== */
+.exsearch{position:relative;margin-top:16px}.exsearch .sbox{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.exsearch .sres{position:absolute;inset-inline:0;top:54px;z-index:30}
+.exchips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}.exchips::-webkit-scrollbar{display:none}
+.exchips button{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:13.5px;font-weight:600;color:inherit;cursor:pointer}
+.exchips button svg.i{width:16px;height:16px;color:var(--gold)}
+.exchips button.on{background:var(--blue);border-color:var(--blue);color:#fff}.exchips button.on svg.i{color:var(--gold2,#f0cf86)}
+html[data-mode=dark] .exchips button.on{background:var(--gold);border-color:var(--gold);color:#1a0d28}html[data-mode=dark] .exchips button.on svg.i{color:#1a0d28}
+.ext2{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.ext2 small{display:none}.exch{display:none}
+.exmore{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-top:16px}
+.exmore h3{font-size:16px;margin:0 4px 12px}
+.exjoin{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#e6c47a,#d3a74f);color:#1e1207;text-decoration:none}
+.exjoin>svg.i:first-child{width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.35);flex:none}
+.exjoin span{flex:1;display:flex;flex-direction:column;min-width:0}.exjoin b{font-size:15px}.exjoin small{font-size:12px;opacity:.8}
+.exjoin .exch{display:block;width:18px;height:18px}
+html[dir=rtl] .exch{transform:scaleX(-1)}
+.exlinks{display:flex;gap:18px;justify-content:center;margin:16px 0 10px;font-size:13px}.exlinks a{color:var(--blue);font-weight:600}
+html[data-mode=dark] .exlinks a{color:var(--gold2)}
+.exsocs{display:flex;justify-content:center;gap:8px}
+@media(min-width:900px){
+ .exwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:6px}
+ .exwrap .exg{margin-top:0;padding:20px}
+ .exwrap .exgrid{grid-template-columns:1fr!important;gap:6px}
+ .ext{flex-direction:row;align-items:center;gap:14px;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid transparent;transition:.15s}
+ .ext:hover{background:rgba(127,96,160,.07);border-color:var(--line)}
+ html[data-mode=dark] .ext:hover{background:rgba(255,255,255,.05)}
+ .ext .exi{width:46px;height:46px;border-radius:13px;flex:none}.ext .exi svg.i{width:21px;height:21px}
+ .ext2{align-items:flex-start;flex:1}.ext2 b{font-size:14.5px}.ext2 small{display:block;font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .ext .exch{display:block;width:16px;height:16px;color:var(--faint);opacity:0;transition:.15s}.ext:hover .exch{opacity:1}
+ .exsearch{max-width:560px}
+ .exmore{display:none}
+}
+@media(min-width:1500px){.exwrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1099px){.tabbar #tmenu{display:none}}
+/* v27b */
+.exsearch .sres{top:54px!important;bottom:auto!important;max-height:60vh;overflow:auto}
+.exsocs{margin-top:14px}
+@media(min-width:900px){
+ .exsearch{display:none}.exchips{padding-top:18px}
+ .exwrap .ext{border:0!important;background:transparent;box-shadow:none!important;border-radius:14px}
+ .exwrap .exgrid{gap:2px!important}
+ .exwrap .ext+.ext{position:relative}
+ .exwrap .ext:hover{background:rgba(127,96,160,.08)}
+ .exg h3{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+}
+.side nav.mnav a.mgl .mgt{flex:1;min-width:0}.side nav.mnav a.mgl .mgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script>try{langURL()}catch(e){}</script></body>
 </html>
