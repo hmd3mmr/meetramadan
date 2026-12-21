@@ -27,6 +27,8 @@ videos:[ // src: put the video file/URL here when ready
  {src:'',t:{ar:'يوم الصائم من الفجر للمغرب',en:'A fasting day, dawn to sunset',fr:'Une journée de jeûne, de l’aube au coucher',es:'Un día de ayuno, del alba al ocaso'}},
  {src:'',t:{ar:'السحور والإفطار',en:'Suhoor and iftar',fr:'Le suhour et l’iftar',es:'El suhur y el iftar'}},
  {src:'',t:{ar:'كيف تهنّي صديقك المسلم',en:'How to greet a Muslim friend',fr:'Comment souhaiter un bon Ramadan',es:'Cómo felicitar a un amigo musulmán'}},
+ {src:'',t:{ar:'ليلة القدر والعشر الأواخر',en:'Laylat al-Qadr and the last ten nights',fr:'Laylat al-Qadr et les dix dernières nuits',es:'Laylat al-Qadr y las diez últimas noches'}},
+ {src:'',t:{ar:'زكاة الفطر والعطاء',en:'Zakat al-Fitr and giving',fr:'Zakat al-Fitr et le partage',es:'Zakat al-Fitr y la generosidad'}},
  {src:'',t:{ar:'عيد الفطر',en:'Eid al-Fitr',fr:'L’Aïd al-Fitr',es:'Eid al-Fitr'}}],
 tryfast:[
  {e:'🤝',t:{ar:'ليش تجرّب؟',en:'Why try it?',fr:'Pourquoi essayer ?',es:'¿Por qué probar?'},x:{ar:'لتفهم شعور صديقك أو زميلك الصائم، وتشاركه الإفطار آخر النهار. هي تجربة تضامن، مش عبادة مطلوبة منك.',en:'To understand how a fasting friend or colleague feels, and share iftar with them at sunset. It is an act of solidarity, not a religious duty for you.',fr:'Pour comprendre ce que vit un ami ou un collègue qui jeûne, et partager l’iftar au coucher du soleil. C’est un geste de solidarité, pas une obligation religieuse.',es:'Para entender cómo se siente un amigo o compañero que ayuna y compartir el iftar al atardecer. Es un gesto de solidaridad, no una obligación religiosa.'}},

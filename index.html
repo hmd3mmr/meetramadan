@@ -1188,6 +1188,7 @@ let lang=LS.get('mr-lang',null);try{const _q=new URLSearchParams(location.search
 let L=window.LANG[lang],XX=X[lang];
 
 const SOC=[['ig','Instagram','https://instagram.com/meetramadan'],['tt','TikTok','https://www.tiktok.com/@meetramadan'],['x','X','https://x.com/meetramadan'],['yt','YouTube','https://youtube.com/@meetramadan'],['fb','Facebook','https://facebook.com/meetramadan']];
+var SBKEYS=['minute','calendar','imsak','guide','phrases','videos','simple','ask','cards','games'];
 const NAVI={blog:'pen',join:'user',calendar:'cal',cards:'gift',quran:'book',phrases:'chat',home:'home',days:'cal',games:'game',guide:'guide',ramadan:'book',islam:'mosque',myths:'q',support:'heart'};
 const WORDS=[['رمضان مبارك','Ramadan Mubarak','ra-ma-DAN moo-BA-rak'],['رمضان كريم','Ramadan Kareem','ra-ma-DAN ka-REEM'],['إفطار','Iftar','if-TAR'],['سحور','Suhoor','sa-HOOR'],['تراويح','Taraweeh','ta-ra-WEEH'],['ليلة القدر','Laylat al-Qadr','LAY-lat al-QADR'],['عيد مبارك','Eid Mubarak','EED moo-BA-rak'],['صائم / صائمة',"Sa'im / Sa'ima",'SAA-im / SAA-i-ma'],['السلام عليكم','As-salamu alaykum','as-sa-LAA-mu a-LAY-kum'],['تقبّل الله','Taqabbal Allah','ta-QAB-bal al-LAAH']];
 const MEM=[['إفطار','Iftar'],['سحور','Suhoor'],['تراويح','Taraweeh'],['هلال','Hilal'],['أذان','Adhan'],['زكاة','Zakat'],['صوم','Sawm'],['عيد','Eid']];
@@ -1358,7 +1359,7 @@ function chrome(){
  const grp=(k,ic,lab,items)=>{const key='g_'+k;if(items.includes(S.view))OPEN[key]=true;const op=!!OPEN[key];return `<div class="xg mg ${op?'op':''} ${items.includes(S.view)?'act':''}"><button class="mgh" data-exp="${key}" aria-expanded="${op}">${ico(ic)}<span class="mgt"><b>${esc(lab)}</b><small>${items.slice(0,3).map(v=>esc(TT(v))).join(' · ')}</small></span><em>${items.length}</em>${ico('down')}</button><div class="xs mgs">${items.map(link).join('')}</div></div>`};
  const exp=(v,tabs,ids)=>`<div class="xg ${OPEN[v]?'op':''}"><div class="xr">${link(v)}<button class="xb" data-exp="${v}" aria-expanded="${!!OPEN[v]}"><span>${tabs.length}</span>${ico('down')}</button></div><div class="xs">${tabs.map((t,i)=>`<a href="#${v}" data-sub="${v}:${ids[i]}">${esc(t)}</a>`).join('')}</div></div>`;
  $('#side').innerHTML=`<div class="sbhead"><a class="sbrand" href="#home" aria-label="${esc(L.brand)}"><img class="lg-l" src="${LG('purple')}" alt="${esc(L.brand)}"><img class="lg-d" src="${LG('white')}" alt=""></a><button class="sclose" id="sclose" aria-label="${esc(XX.close)}">${ico('x')}</button></div>
- <nav class="mnav">${link('home')}${link('explore')}${GRPS.map(([k,ic,g,items])=>`<a href="#x-${k}" data-v="x-${k}" class="mgl ${(items.includes(S.view)||(S.view==='explore'&&S.xg===k))?'on':''}">${ico(ic)}<span class="mgt"><b>${esc(DU()[g])}</b><small>${items.slice(0,3).map(v=>esc(TT(v))).join(' · ')}</small></span><em>${items.length}</em></a>`).join('')}</nav>
+ <nav class="mnav snav2">${['home','explore'].map(link).join('')}<span class="sdiv"></span>${SBKEYS.map(link).join('')}</nav>
  <nav class="jn">${link('join')}</nav>
  <div class="promo"><b>${esc(XX.promoT)}</b><p>${esc(XX.promoS)}</p><a href="#days" data-act="lastten">${esc(XX.promoL)}${ico('chev','fl')}</a></div>
  <div class="ssearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="ssrch" class="srch" type="search" autocomplete="off" placeholder="${esc(XX.search)}"><span class="kbd">/</span></label><div class="sres"></div></div>
@@ -2082,6 +2083,41 @@ html[dir=rtl] .g2p svg{transform:scaleX(-1)}
 .vgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 @media(min-width:1300px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .vmeta b{font-size:13px}.vph svg.i{width:32px;height:32px}.vph .vn{font-size:24px;top:6px}.vph em{bottom:8px;font-size:11px;padding:3px 10px}
+/* ===== v36 ===== */
+@media(min-width:900px){
+ .exwrap{display:flex!important;flex-direction:column;gap:18px!important}
+ .exwrap .exg{padding:22px 22px 24px!important;margin:0}
+ .exwrap .exg h3{font-size:18px;border-bottom:0;padding-bottom:0;margin:0 0 16px}
+ .exwrap .exg h3 svg.i{width:24px;height:24px;padding:8px;box-sizing:content-box;border-radius:12px;background:rgba(219,178,94,.14)}
+ .exwrap .exgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+ .exwrap .ext{flex-direction:column!important;align-items:flex-start!important;gap:12px!important;padding:16px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--bg)!important;min-height:132px;position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+ html[data-mode=dark] .exwrap .ext{background:rgba(255,255,255,.03)!important}
+ .exwrap .ext:hover{transform:translateY(-2px);border-color:var(--gold)!important;box-shadow:0 10px 22px rgba(42,21,64,.10);background:var(--card)!important}
+ .exwrap .ext .exi{width:44px!important;height:44px!important;border-radius:12px!important}
+ .exwrap .ext2 b{font-size:15px!important}
+ .exwrap .ext2 small{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5;margin-top:3px}
+ .exwrap .ext .exch{position:absolute;top:18px;inset-inline-end:16px;opacity:0!important}
+ .exwrap .ext:hover .exch{opacity:1!important}
+}
+@media(min-width:1500px){.exwrap .exgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:900px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}}
+@media(min-width:1100px){
+ .side{overflow:hidden!important}
+ .side .promo,.side .ssearch{display:none!important}
+ .side nav.snav2{flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;gap:2px!important;padding:10px 12px 6px!important;justify-content:flex-start}
+ .side nav.snav2 a{flex:0 1 46px;min-height:32px!important;height:auto!important;max-height:46px;padding-block:0!important;font-size:14.5px!important}
+ .side nav.snav2 a svg.i{width:19px;height:19px;flex:none}
+ .side .sdiv{display:block;height:1px;background:var(--line);margin:6px 10px;flex:none}
+ .side nav.jn{padding-block:6px!important;flex:none}
+ .side .sfoot{flex:none;margin-top:0!important;padding-top:10px!important}
+}
+.sdiv{display:none}
+.exwrap>.exg{width:100%;box-sizing:border-box;align-self:stretch}
+.side nav.snav2 a{font-weight:500!important}.side nav.snav2 a svg.i{color:var(--faint)!important}
+.side nav.snav2 a.on{font-weight:700!important}.side nav.snav2 a.on svg.i{color:var(--blue)!important}
+html[data-mode=dark] .side nav.snav2 a.on svg.i{color:var(--gold2)!important}
+.side nav.snav2 a span,.side nav.snav2 a.imp span{font-weight:500!important;color:inherit!important}.side nav.snav2 a.on span{font-weight:700!important}.side nav.snav2 a.imp svg.i{color:var(--faint)!important}
 </style>
-<script>try{langURL()}catch(e){}</script><script>const APPV='v35';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
+<script>try{langURL()}catch(e){}</script><script>const APPV='v36';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
 </html>
