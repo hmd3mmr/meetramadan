@@ -1786,9 +1786,9 @@ const EXD={"ar": {"minute": "قصص قصيرة بشرائح سريعة", "day": 
 V.explore=()=>{const U=EXU(),Dd=EXD[lang]||EXD.en,Xx=EXX[lang];const f=S.xf||'all';
  const chips=`<div class="exchips"><button data-act="xf" data-k="all" class="${f==='all'?'on':''}">${ico('grid')}<span>${esc(Xx.all)}</span></button>${GRPS.map(([k,ic,g])=>`<button data-act="xf" data-k="${k}" class="${f===k?'on':''}">${ico(ic)}<span>${esc(DU()[g])}</span></button>`).join('')}</div>`;
  const srch=`<div class="ssearch exsearch"><label class="sbox"><svg class="i"><use href="#i-search"/></svg><input id="esrch" class="srch" type="search" autocomplete="off" placeholder="${esc(Xx.q)}"></label><div class="sres"></div></div>`;
- const secs=GRPS.filter(g=>f==='all'||g[0]===f).map(([k,ic,g,items])=>`<section class="exg ${S.xg===k?'hl':''}" id="x-${k}"><h3>${ico(ic)}<span>${esc(DU()[g])}</span><em>${items.length}</em></h3><div class="exgrid">${items.map(v=>`<a href="#${v}" class="ext"><span class="exi">${ico(NAVI[v]||'star')}</span><span class="ext2"><b>${esc(ttl(v))}</b><small>${esc(Dd[v]||'')}</small></span>${ico('chev','exch')}</a>`).join('')}</div></section>`).join('');
+ const secs=GRPS.map(([k,ic,g,items])=>`<section class="exg ${S.xg===k?'hl':''}" id="x-${k}"><h3>${ico(ic)}<span>${esc(DU()[g])}</span><em>${items.length}</em></h3><div class="exgrid">${items.map(v=>`<a href="#${v}" class="ext"><span class="exi">${ico(NAVI[v]||'star')}</span><span class="ext2"><b>${esc(ttl(v))}</b><small>${esc(Dd[v]||'')}</small></span>${ico('chev','exch')}</a>`).join('')}</div></section>`).join('');
  const extra=`<section class="exmore"><h3>${esc(Xx.more)}</h3><a class="exjoin" href="#join">${ico('user')}<span><b>${esc(ttl('join'))}</b><small>${esc(Xx.js||'')}</small></span>${ico('chev','exch')}</a><div class="socs exsocs">${SOC.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener" aria-label="${s[1]}"><svg class="i"><use href="#s-${s[0]}"/></svg></a>`).join('')}</div></section>`;
- return phead(U.k,U.t,U.s)+srch+chips+`<div class="exwrap">${secs}</div>`+extra};
+ return phead(U.k,U.t,U.s)+srch+`<div class="exwrap">${secs}</div>`+extra};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="xf"]');if(b){S.xf=b.dataset.k;S.xg=null;render();}},true);
 document.addEventListener('click',e=>{if(innerWidth<1100&&e.target.closest('#sbtn')){e.stopImmediatePropagation();e.preventDefault();if(S.view!=='explore')location.hash='explore';setTimeout(()=>{const i=$('#esrch');if(i){i.scrollIntoView({block:'center'});i.focus()}},250)}},true);
 
@@ -2075,6 +2075,13 @@ html[dir=rtl] .g2p svg{transform:scaleX(-1)}
 .lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:340px;margin:18px auto}
 .lnt{aspect-ratio:1;border-radius:22px;border:0;font-size:52px;background:color-mix(in srgb,var(--c) 22%,#1b0b2b);filter:grayscale(.55) brightness(.7);transition:filter .12s,transform .12s,box-shadow .12s;cursor:pointer}
 .lnt.lit{filter:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--c),0 0 36px var(--c);background:color-mix(in srgb,var(--c) 45%,#2a1442)}
+/* v35 */
+.exsearch{width:100%;max-width:none!important;margin-inline:0!important}
+.exsearch .sbox{width:100%;box-sizing:border-box;margin:0}
+@media(min-width:900px){.exsearch{display:block!important}.exwrap{margin-top:16px}}
+.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+@media(min-width:1300px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.vmeta b{font-size:13px}.vph svg.i{width:32px;height:32px}.vph .vn{font-size:24px;top:6px}.vph em{bottom:8px;font-size:11px;padding:3px 10px}
 </style>
-<script>try{langURL()}catch(e){}</script><script>const APPV='v34';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
+<script>try{langURL()}catch(e){}</script><script>const APPV='v35';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
 </html>
