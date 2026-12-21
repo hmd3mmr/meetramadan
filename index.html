@@ -1676,9 +1676,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='kword'){speak(MO.kidsWords[+b.dataset.i][1],'ar-SA');return}
  if(a==='geo'){if(!navigator.geolocation){toast(U.noData);return}navigator.geolocation.getCurrentPosition(p=>{LS.set('mr-geo',{lat:p.coords.latitude,lng:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone});S.city='me';LS.set('mr-city','me');render(true)},()=>toast(U.noData),{timeout:8000});return}
  if(a==='csize'){CS.size=b.dataset.v;document.querySelectorAll('.csz button').forEach(x=>x.classList.toggle('on',x.dataset.v===CS.size));drawCard();return}
- if(a==='cdl'){const im=$('#cimg');if(!im||!im.src)return;let dl=DLN;if(!dl){try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;DLN=dl}catch(err){}}
-  if(!dl){const fn='meet-ramadan-'+CS.size+'.jpg',bl=d2b(im.src);try{const f=new File([bl],fn,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[f]});return}}catch(err){if(err&&err.name==='AbortError')return}
-   try{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(U.dlOk)}catch(err){window.open(im.src,'_blank')}return}try{const r=await dl.save({filename:'meet-ramadan-'+CS.size+'.jpg',data:d2b(im.src)});if(r&&r.status!=='delivered')toast(U.dlOk)}catch(err){const cd=err&&err.code;if(cd==='declined')return;if(cd==='rate_limited'){toast('…');return}toast(U.dlNo)}return}
+ if(a==='cdl'){const im=$('#cimg');if(!im||!im.src)return;const fn='meet-ramadan-'+CS.size+'.jpg',bl=d2b(im.src);
+  const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(mob){try{const f=new File([bl],fn,{type:'image/jpeg'});if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[f]}))){await navigator.share({files:[f]});return}}catch(err){if(err&&err.name==='AbortError')return}}
+  let dl=DLN;if(!dl&&window.claude&&window.claude.use){try{dl=await window.claude.use('downloads');DLN=dl}catch(err){}}
+  if(dl){try{const r=await dl.save({filename:fn,data:bl});if(r&&r.status!=='delivered')toast(U.dlOk);return}catch(err){if(err&&err.code==='declined')return}}
+  try{const u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(U.dlOk)}catch(err){showCardImg(im.src)}return}
 });
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.ci');if(b&&S.game==='catch'){e.preventDefault();G.catch.act('ci',b);b.remove();const c=$('#cscore');if(c)c.textContent=G.catch.st.sc}});
 document.addEventListener('change',e=>{if(e.target.id==='citysel'){S.city=e.target.value;LS.set('mr-city',S.city);render(true)}});
@@ -1687,6 +1690,7 @@ document.addEventListener('change',e=>{if(e.target.id==='citysel'){S.city=e.targ
 const FA=window.FAITH,FU=()=>FA.ui[lang];
 Object.assign(NAVI,{prophets:'book',faith:'moon',openiftar:'plate',ask:'q'});
 Object.assign(TTX,{prophets:()=>FU().pro,faith:()=>FU().faith,openiftar:()=>FU().iftar,ask:()=>FU().ask});
+function showCardImg(src){let o=document.getElementById('cimgov');if(!o){o=document.createElement('div');o.id='cimgov';o.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(10,5,20,.92);display:flex;align-items:center;justify-content:center;padding:24px';o.onclick=()=>o.remove();document.body.appendChild(o)}o.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:12px">'}
 let DLN=null;setTimeout(async()=>{try{if(window.claude&&window.claude.use)DLN=await window.claude.use('downloads')}catch(e){}},0);
 const d2b=u=>{const [h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/:(.*?);/)||[])[1]||'image/jpeg'})};
 /* prophets */
@@ -1933,5 +1937,5 @@ html[data-mode=dark] .exlinks a{color:var(--gold2)}
 .ext:active .exi{transform:none}
 @media(min-width:900px){.exwrap .ext{padding:10px 12px;border-radius:14px}.exwrap .ext+.ext{border-top:0!important}.exg{padding:20px 20px 12px!important}}
 </style>
-<script>try{langURL()}catch(e){}</script><script>const APPV='v29';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
+<script>try{langURL()}catch(e){}</script><script>const APPV='v30';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
 </html>
