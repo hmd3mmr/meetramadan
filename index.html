@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" id="tcol">
 <link rel="icon" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="description" content="تعرّف على رمضان بقصصه وعاداته وناسه: معنى الصيام، عبارات وتهاني بالنطق، إمساكية وبطاقات للمشاركة."><meta property="og:type" content="website"><meta property="og:site_name" content="Meet Ramadan"><meta property="og:url" content="https://meetramadan.com/"><meta property="og:title" content="رمضان يجمعنا · Meet Ramadan"><meta property="og:description" content="تعرّف على رمضان بقصصه وعاداته وناسه: معنى الصيام، عبارات وتهاني بالنطق، إمساكية وبطاقات للمشاركة."><meta property="og:image" content="https://meetramadan.com/og-ar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="رمضان يجمعنا · Meet Ramadan"><meta name="twitter:description" content="تعرّف على رمضان بقصصه وعاداته وناسه: معنى الصيام، عبارات وتهاني بالنطق، إمساكية وبطاقات للمشاركة."><meta name="twitter:image" content="https://meetramadan.com/og-ar.jpg"><link rel="alternate" hreflang="ar" href="https://meetramadan.com/ar/"><link rel="alternate" hreflang="en" href="https://meetramadan.com/en/"><link rel="alternate" hreflang="es" href="https://meetramadan.com/es/"><link rel="alternate" hreflang="fr" href="https://meetramadan.com/fr/"><title>Meet Ramadan</title>
@@ -1916,6 +1916,21 @@ html[data-mode=dark] .exlinks a{color:var(--gold2)}
  .exg h3{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:10px}
 }
 .side nav.mnav a.mgl .mgt{flex:1;min-width:0}.side nav.mnav a.mgl .mgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ===== v28 mobile list layout ===== */
+.exgrid{display:flex!important;flex-direction:column;gap:0!important}
+.ext{flex-direction:row!important;align-items:center;gap:13px;text-align:start!important;padding:11px 4px;border-radius:0;border:0!important;background:transparent}
+.ext+.ext{border-top:1px solid var(--line)!important}
+.ext .exi{width:42px!important;height:42px!important;border-radius:12px!important;flex:none}.ext .exi svg.i{width:20px!important;height:20px!important}
+.ext2{align-items:flex-start!important;flex:1;min-width:0}
+.ext2 b{font-size:15px!important;font-weight:700}
+.ext2 small{display:block!important;font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ext .exch{display:block!important;width:16px;height:16px;color:var(--faint);opacity:.7!important;flex:none}
+.ext:active{background:rgba(127,96,160,.07)}
+.exg{padding:16px 16px 8px!important;border-radius:20px!important}
+.exg h3{padding-bottom:12px;border-bottom:1px solid var(--line);margin:0 0 4px!important;font-size:16px!important}
+.exg h3 svg.i{width:20px!important;height:20px!important;padding:0}
+.ext:active .exi{transform:none}
+@media(min-width:900px){.exwrap .ext{padding:10px 12px;border-radius:14px}.exwrap .ext+.ext{border-top:0!important}.exg{padding:20px 20px 12px!important}}
 </style>
-<script>try{langURL()}catch(e){}</script></body>
+<script>try{langURL()}catch(e){}</script><script>const APPV='v28';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
 </html>
