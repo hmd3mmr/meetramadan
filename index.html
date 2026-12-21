@@ -1831,6 +1831,66 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='wsty'){S.ws=+b.dataset.i;document.querySelectorAll('.wsty button').forEach((x,j)=>x.classList.toggle('on',j===S.ws));drawWall()}
  else if(a==='wtx'){S.wt=+b.dataset.i;document.querySelectorAll('.wtx button').forEach((x,j)=>x.classList.toggle('on',j===S.wt));drawWall()}
  else if(a==='wdl'){const im=$('#wimg');if(im&&im.src)await saveImg(im.src,'meet-ramadan-wallpaper.jpg')}});
+/* ===== v34 games ===== */
+const GX={
+ar:{sub:'ألعاب قصيرة وممتعة تختبر فيها معلوماتك عن رمضان، ذاكرتك وسرعتك.',feat:'لعبة اليوم',all:'الكل',k:'معلومات',m:'ذاكرة',s:'سرعة',best:'أفضل نتيجة',play:'العب',playNow:'العب الآن',min:'د',
+ order:['رتّب يوم الصائم','رتّب لحظات يوم رمضان من السحور لصلاة التراويح.','7 لحظات'],tapNext:'اضغط اللحظة اللي بعدها',errs:'أخطاء',
+ listen:['اسمع واختار','اسمع الكلمة العربية واختار معناها الصحيح.','8 كلمات'],playW:'اسمع الكلمة',
+ world:['وين هالعادة؟','اقرأ عادة رمضانية وخمّن بأي بلد بتصير.','8 بلدان'],
+ lantern:['فوانيس الذاكرة','راقب ترتيب الفوانيس اللي بتضوي وأعده متلها.','مستويات'],lvl:'المستوى',watch:'راقب…',your:'دورك!',lose:'خلصت اللعبة! وصلت للمستوى',go:'ابدأ'},
+en:{sub:'Short, fun games to test what you know about Ramadan, your memory and your speed.',feat:'Game of the day',all:'All',k:'Knowledge',m:'Memory',s:'Speed',best:'Best',play:'Play',playNow:'Play now',min:'min',
+ order:['Order the fasting day','Put the moments of a Ramadan day in order, from suhoor to taraweeh.','7 moments'],tapNext:'Tap the next moment',errs:'Mistakes',
+ listen:['Listen and pick','Hear an Arabic word and choose its meaning.','8 words'],playW:'Play the word',
+ world:['Where is this custom?','Read a Ramadan custom and guess the country.','8 countries'],
+ lantern:['Lantern memory','Watch the lanterns light up and repeat the pattern.','Levels'],lvl:'Level',watch:'Watch…',your:'Your turn!',lose:'Game over! You reached level',go:'Start'},
+fr:{sub:'De petits jeux pour tester vos connaissances sur le Ramadan, votre mémoire et votre rapidité.',feat:'Le jeu du jour',all:'Tous',k:'Culture',m:'Mémoire',s:'Rapidité',best:'Record',play:'Jouer',playNow:'Jouer',min:'min',
+ order:['Remets la journée en ordre','Classe les moments d’une journée de Ramadan, du suhour aux tarawih.','7 moments'],tapNext:'Touchez le moment suivant',errs:'Erreurs',
+ listen:['Écoute et choisis','Écoutez un mot arabe et choisissez son sens.','8 mots'],playW:'Écouter le mot',
+ world:['Où est cette coutume ?','Lisez une coutume du Ramadan et devinez le pays.','8 pays'],
+ lantern:['Lanternes mémoire','Regardez les lanternes s’allumer et répétez la séquence.','Niveaux'],lvl:'Niveau',watch:'Regardez…',your:'À vous !',lose:'Fin ! Niveau atteint :',go:'Commencer'},
+es:{sub:'Juegos cortos para poner a prueba lo que sabes del Ramadán, tu memoria y tu rapidez.',feat:'Juego del día',all:'Todos',k:'Saber',m:'Memoria',s:'Rapidez',best:'Récord',play:'Jugar',playNow:'Jugar ahora',min:'min',
+ order:['Ordena el día de ayuno','Ordena los momentos de un día de Ramadán, del suhur al tarawih.','7 momentos'],tapNext:'Toca el siguiente momento',errs:'Errores',
+ listen:['Escucha y elige','Escucha una palabra árabe y elige su significado.','8 palabras'],playW:'Escuchar la palabra',
+ world:['¿Dónde es esta costumbre?','Lee una costumbre del Ramadán y adivina el país.','8 países'],
+ lantern:['Faroles de memoria','Mira cómo se encienden los faroles y repite la secuencia.','Niveles'],lvl:'Nivel',watch:'Mira…',your:'¡Tu turno!',lose:'¡Fin! Llegaste al nivel',go:'Empezar'}};
+const GXU=()=>GX[lang]||GX.en;
+const GMETA={quiz:{e:'🧠',c:['#5b2e8c','#2a1442'],cat:'k',t:3},tf:{e:'✅',c:['#14706a','#0b3a38'],cat:'k',t:2},word:{e:'🔤',c:['#2f4a86','#16224a'],cat:'k',t:3},order:{e:'🌅',c:['#b2456e','#4a1530'],cat:'k',t:2},listen:{e:'🎧',c:['#3d7a3b','#173818'],cat:'k',t:3},world:{e:'🌍',c:['#1e5f8c','#0c2b44'],cat:'k',t:3},mem:{e:'🃏',c:['#b8862f','#5a3a0c'],cat:'m',t:3},lantern:{e:'🏮',c:['#b23b2e','#4d120c'],cat:'m',t:2},catch:{e:'🌴',c:['#c46a1d','#5a2c07'],cat:'s',t:1}};
+const GKEYS=['quiz','order','listen','world','lantern','mem','word','tf','catch'];
+const glab=g=>{const Gm=L.games,X2=GXL(),U=GXU();return ({quiz:Gm.list[0],mem:Gm.list[1],tf:Gm.list[2],word:X2.word,catch:X2.catch,order:U.order,listen:U.listen,world:U.world,lantern:U.lantern})[g]};
+V.games=()=>{const Gm=L.games,U=GXU();
+ if(S.game){const m=GMETA[S.game];return `<div class="ghead" style="background:linear-gradient(135deg,${m.c[0]},${m.c[1]})"><button class="gback" data-act="games" aria-label="${esc(Gm.back)}">${ico('chev','fl bk')}</button><span class="gem">${m.e}</span><div><small>${esc(L.navLong.games)}</small><h2>${esc(glab(S.game)[0])}</h2></div></div><div class="card gbox gbox2" id="gbox">${G[S.game].view()}</div>`}
+ const day=Math.floor(Date.now()/864e5),fg=GKEYS[day%GKEYS.length],fm=GMETA[fg],f=S.gcat||'all';
+ const card=g=>{const m=GMETA[g],l=glab(g);return `<button class="g2" data-act="game" data-g="${g}"><span class="g2top" style="background:linear-gradient(140deg,${m.c[0]},${m.c[1]})"><span class="g2e">${m.e}</span>${best[g]!=null?`<span class="g2b">★ ${esc(String(best[g]))}</span>`:''}</span><span class="g2bd"><b>${esc(l[0])}</b><small>${esc(l[1])}</small><span class="g2ft"><span>${esc(l[2])}</span><span class="g2p">${esc(U.play)} ${ico('chev','fl')}</span></span></span></button>`};
+ return phead(XX.ov,L.navLong.games,U.sub)+
+ `<button class="gfeat" data-act="game" data-g="${fg}" style="background:linear-gradient(120deg,${fm.c[0]},${fm.c[1]})"><span class="gfe">${fm.e}</span><span class="gft"><small>${esc(U.feat)}</small><b>${esc(glab(fg)[0])}</b><span>${esc(glab(fg)[1])}</span><em>${esc(U.playNow)}</em></span></button>`+
+ `<div class="exchips gchips">${['all','k','m','s'].map(c=>`<button data-act="gcat" data-k="${c}" class="${f===c?'on':''}"><span>${esc(U[c])}</span></button>`).join('')}</div>`+
+ `<div class="g2grid">${GKEYS.filter(g=>f==='all'||GMETA[g].cat===f).map(card).join('')}${f==='all'?`<a class="g2" href="#kids"><span class="g2top" style="background:linear-gradient(140deg,#d9a83a,#8a5a12)"><span class="g2e">⭐</span></span><span class="g2bd"><b>${esc(MU().kids)}</b><small>${esc(MU().kidsS)}</small><span class="g2ft"><span>3</span><span class="g2p">${esc(U.play)} ${ico('chev','fl')}</span></span></span></a>`:''}</div>`};
+const pick4=(n,i)=>shuffle([i,...shuffle([...Array(n).keys()].filter(x=>x!==i)).slice(0,3)]);
+G.order={st:null,start(){this.st={mix:shuffle([...DS.day.keys()]),next:0,err:0,bad:-1}},
+ view(){const s=this.st,U=GXU(),n=DS.day.length;if(s.next>=n)return result('order',Math.max(0,n-s.err),n);
+  return `<div class="meta2"><span>${esc(U.tapNext)}</span><span>${esc(U.errs)}: ${s.err}</span></div><div class="pbar"><i style="width:${s.next/n*100}%"></i></div><div class="ordg">${s.mix.map(i=>{const d=DS.day[i],ok=i<s.next;return `<button class="ordc ${ok?'ok':''} ${s.bad===i?'bad':''}" data-act="oo" data-i="${i}" ${ok?'disabled':''} style="--a:${d.sky[0]};--b:${d.sky[1]}"><span class="oe">${d.e}</span><b>${esc(d.t[lang]||d.t.en)}</b>${ok?`<em>${i+1}</em>`:''}</button>`}).join('')}</div>`},
+ act(a,el){const s=this.st;if(a!=='oo')return;const i=+el.dataset.i;if(i===s.next){s.next++;s.bad=-1}else{s.err++;s.bad=i}}};
+G.listen={st:null,start(){const set=shuffle([...DS.dict.keys()]).slice(0,8);this.st={set,i:0,sc:0,p:-1,ops:set.map(k=>pick4(DS.dict.length,k))}},
+ view(){const s=this.st,Gm=L.games,U=GXU();if(s.i>=s.set.length)return result('listen',s.sc,s.set.length);const w=DS.dict[s.set[s.i]],done=s.p>-1,ans=s.set[s.i];
+  return `<div class="meta2"><span>${esc(Gm.question)} ${s.i+1} / ${s.set.length}</span><span>${esc(Gm.score)}: ${s.sc}</span></div><div class="pbar"><i style="width:${(s.i+(done?1:0))/s.set.length*100}%"></i></div>
+  <button class="lplay" data-act="lplay">🔊 <span>${esc(U.playW)}</span></button>${done?`<p class="lword"><b lang="ar">${esc(w[0])}</b> · ${esc(w[1])}</p>`:''}
+  <div class="opts">${s.ops[s.i].map(k=>`<button data-act="la" data-k="${k}" ${done?'disabled':''} class="${done?(k===ans?'ok':k===s.p?'no':''):''}"><span>${esc(DS.dict[k][2][lang]||DS.dict[k][2].en)}</span></button>`).join('')}</div>${done?`<button class="btn pri" data-act="ln2">${esc(s.i===s.set.length-1?Gm.see:Gm.next)}</button>`:''}`},
+ act(a,el){const s=this.st;if(a==='lplay'){speak(DS.dict[s.set[s.i]][0],'ar-SA');return}if(a==='la'&&s.p<0){s.p=+el.dataset.k;if(s.p===s.set[s.i])s.sc++}if(a==='ln2'){s.i++;s.p=-1}}};
+G.world={st:null,start(){const set=shuffle([...DS.world.keys()]);this.st={set,i:0,sc:0,p:-1,ops:set.map(k=>pick4(DS.world.length,k))}},
+ view(){const s=this.st,Gm=L.games;if(s.i>=s.set.length)return result('world',s.sc,s.set.length);const w=DS.world[s.set[s.i]],done=s.p>-1,ans=s.set[s.i];
+  return `<div class="meta2"><span>${esc(Gm.question)} ${s.i+1} / ${s.set.length}</span><span>${esc(Gm.score)}: ${s.sc}</span></div><div class="pbar"><i style="width:${(s.i+(done?1:0))/s.set.length*100}%"></i></div>
+  <div class="wcust"><span>${done?w.f:'❓'}</span><p>${esc(w.c[lang]||w.c.en)}</p></div><div class="opts wopts">${s.ops[s.i].map(k=>`<button data-act="wa" data-k="${k}" ${done?'disabled':''} class="${done?(k===ans?'ok':k===s.p?'no':''):''}"><span>${DS.world[k].f} ${esc(DS.world[k].n[lang]||DS.world[k].n.en)}</span></button>`).join('')}</div>${done?`<button class="btn pri" data-act="wn2">${esc(s.i===s.set.length-1?Gm.see:Gm.next)}</button>`:''}`},
+ act(a,el){const s=this.st;if(a==='wa'&&s.p<0){s.p=+el.dataset.k;if(s.p===s.set[s.i])s.sc++}if(a==='wn2'){s.i++;s.p=-1}}};
+G.lantern={st:null,tm:[],start(){this.tm.forEach(clearTimeout);this.tm=[];this.st={seq:[],inp:0,show:false,lvl:0,over:false,run:false}},
+ view(){const s=this.st,U=GXU(),Gm=L.games;
+  if(s.over){if(best.lantern==null||s.lvl>parseInt(best.lantern)){best.lantern=s.lvl+'';LS.set('mr-best',best)}return `<div class="res"><div class="sc">${s.lvl}</div><p>${esc(U.lose)} ${s.lvl}</p></div><button class="btn gd" data-act="restart">${esc(Gm.again)}</button><button class="btn ln" data-act="games">${esc(Gm.back)}</button>`}
+  return `<div class="meta2"><span id="lnst">${esc(!s.run?'':s.show?U.watch:U.your)}</span><span>${esc(U.lvl)}: ${s.lvl}</span></div><div class="lgrid">${['#e8b64c','#d4553f','#4f9b6a','#5a7fd1'].map((c,k)=>`<button class="lnt" id="ln-${k}" data-act="lt" data-k="${k}" style="--c:${c}">🏮</button>`).join('')}</div>${s.run?'':`<button class="btn pri" data-act="lgo">${esc(U.go)}</button>`}`},
+ lit(k,ms=380){const e=document.getElementById('ln-'+k);if(!e)return;e.classList.add('lit');this.tm.push(setTimeout(()=>e.classList.remove('lit'),ms))},
+ play(){const s=this.st,U=GXU();s.show=true;const st=$('#lnst');if(st)st.textContent=U.watch;s.seq.forEach((k,i)=>this.tm.push(setTimeout(()=>this.lit(k),600+i*650)));this.tm.push(setTimeout(()=>{s.show=false;s.inp=0;const t=$('#lnst');if(t)t.textContent=U.your},600+s.seq.length*650))},
+ next(){const s=this.st;s.seq.push(Math.floor(Math.random()*4));this.play()},
+ act(a,el){const s=this.st;if(a==='lgo'){s.run=true;s.lvl=0;s.seq=[];setTimeout(()=>this.next(),0);return}
+  if(a==='lt'&&s.run&&!s.show&&!s.over){const k=+el.dataset.k;setTimeout(()=>this.lit(k,220),0);if(k===s.seq[s.inp]){s.inp++;if(s.inp===s.seq.length){s.lvl++;s.show=true;this.tm.push(setTimeout(()=>{const lv=document.querySelector('#gbox .meta2 span:last-child');if(lv)lv.textContent=GXU().lvl+': '+s.lvl;this.next()},700))}}else{s.over=true}}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="gcat"]');if(b){e.stopPropagation();S.gcat=b.dataset.k;render(true)}},true);
 document.addEventListener('click',e=>{
  const g=e.target.closest('a[data-g]');if(g)S.guide=g.dataset.g;
  const gm=e.target.closest('a[data-game]');if(gm){S.game=gm.dataset.game;G[S.game].start();if(location.hash==='#games'){render();scrollTo(0,0)}}
@@ -1958,11 +2018,11 @@ html[data-mode=dark] .exlinks a{color:var(--gold2)}
 }
 .side nav.mnav a.mgl .mgt{flex:1;min-width:0}.side nav.mnav a.mgl .mgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ===== v31 ===== */
-.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(min-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}@media(min-width:700px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1300px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.vcard video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover}
-.vph{aspect-ratio:9/16;position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#4a2a72,#1f1033);color:#fff}
+.vcard video{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:cover}
+.vph{aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#4a2a72,#1f1033);color:#fff}
 .vph svg.i{width:44px;height:44px;color:var(--gold);opacity:.9}
 .vph .vn{position:absolute;top:12px;inset-inline-start:14px;font-size:34px;font-weight:700;color:rgba(255,255,255,.18)}
 .vph em{position:absolute;bottom:12px;font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:#1e1207;padding:4px 12px;border-radius:99px}
@@ -1983,6 +2043,38 @@ a.smp{color:inherit;text-decoration:none;border-color:var(--gold)!important}
 .wsty{display:flex;gap:10px}.wsty button{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);cursor:pointer}.wsty button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(219,178,94,.3)}
 .wlb{font-size:13px;font-weight:700;color:var(--faint)}
 .wtx{display:flex;flex-wrap:wrap;gap:8px}.wtx button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;color:inherit;cursor:pointer}.wtx button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* ===== v34 games ===== */
+.gfeat{width:100%;margin-top:16px;border:0;border-radius:24px;padding:20px;display:flex;align-items:center;gap:18px;color:#fff;text-align:start;cursor:pointer;font:inherit;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(42,21,64,.22)}
+.gfeat::after{content:"";position:absolute;inset:0;background:url(/tex-gold.svg) 0 0/60px auto;opacity:.35;pointer-events:none}
+.gfe{font-size:64px;line-height:1;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25));position:relative;z-index:1}
+.gft{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1;min-width:0}.gft small{color:#f0cf86;font-weight:700;font-size:12.5px}.gft b{font-size:21px}.gft span{font-size:13.5px;opacity:.85}
+.gft em{font-style:normal;align-self:flex-start;margin-top:8px;background:#f0cf86;color:#2a1442;font-weight:700;font-size:13.5px;padding:7px 16px;border-radius:99px}
+.gchips{padding-top:16px}
+.g2grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(min-width:900px){.g2grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}@media(min-width:1400px){.g2grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.g2{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:0;text-align:start;font:inherit;color:inherit;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.g2:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,21,64,.12)}.g2:active{transform:scale(.98)}
+.g2top{height:96px;display:grid;place-items:center;position:relative}.g2e{font-size:44px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.g2b{position:absolute;top:8px;inset-inline-end:8px;background:rgba(0,0,0,.28);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.g2bd{display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px;flex:1}.g2bd b{font-size:14.5px;line-height:1.3}.g2bd small{font-size:12px;color:var(--faint);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g2ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-size:11.5px;color:var(--faint)}.g2p{color:var(--blue);font-weight:700;display:inline-flex;align-items:center;gap:2px}.g2p svg{width:14px;height:14px}
+html[data-mode=dark] .g2p{color:var(--gold2)}
+html[dir=rtl] .g2p svg{transform:scaleX(-1)}
+.ghead{display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px 18px;color:#fff;margin-top:4px}
+.gback{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.gem{font-size:40px;line-height:1}.ghead small{opacity:.75;font-size:12px}.ghead h2{font-size:20px;margin:0}
+.gbox2{margin-top:12px;max-width:none}
+.ordg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}@media(min-width:700px){.ordg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ordc{position:relative;border:0;border-radius:16px;padding:16px 10px;min-height:96px;background:linear-gradient(160deg,var(--a),var(--b));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;cursor:pointer}
+.ordc .oe{font-size:30px}.ordc b{font-size:14px}.ordc em{position:absolute;top:6px;inset-inline-start:8px;font-style:normal;background:#f0cf86;color:#2a1442;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.ordc.ok{opacity:.45}.ordc.bad{animation:shk .35s}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lplay{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:16px 0 6px;padding:18px;border-radius:18px;border:0;background:linear-gradient(135deg,#3d7a3b,#173818);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.lword{text-align:center;font-size:15px;margin:6px 0}.lword b{font-size:22px;font-family:Qomra,sans-serif}
+.wcust{display:flex;gap:14px;align-items:flex-start;background:var(--chip);border-radius:16px;padding:16px;margin:14px 0}.wcust span{font-size:36px;line-height:1}.wcust p{margin:0;font-size:15px;line-height:1.7}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:340px;margin:18px auto}
+.lnt{aspect-ratio:1;border-radius:22px;border:0;font-size:52px;background:color-mix(in srgb,var(--c) 22%,#1b0b2b);filter:grayscale(.55) brightness(.7);transition:filter .12s,transform .12s,box-shadow .12s;cursor:pointer}
+.lnt.lit{filter:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--c),0 0 36px var(--c);background:color-mix(in srgb,var(--c) 45%,#2a1442)}
 </style>
-<script>try{langURL()}catch(e){}</script><script>const APPV='v33';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
+<script>try{langURL()}catch(e){}</script><script>const APPV='v34';(function(){if(!/(^|\.)meetramadan\.com$/.test(location.hostname))return;const chk=()=>fetch('/version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==APPV){const k='mr-upd-'+t;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.replace('/?v='+encodeURIComponent(t)+location.hash)}}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();</script></body>
 </html>
